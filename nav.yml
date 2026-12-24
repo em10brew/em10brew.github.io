@@ -1,0 +1,22 @@
+title: em10brew
+
+# sidebar boxes, top to bottom. a page picks its box with "section:"
+sections:
+  - Start
+  - Guide
+  - Reference
+  - Community
+
+# boxes of outside links, under the page boxes
+external:
+  External:
+    - label: em10-fw
+      url: https://github.com/em10brew/em10-fw
+    - label: em10-loader
+      url: https://github.com/em10brew/em10-loader
+    - label: em10-plugins
+      url: https://github.com/em10brew/em10-plugins
+    - label: em10-exploit
+      url: https://github.com/em10brew/em10-exploit
+    - label: mu-43 thread
+      url: https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/

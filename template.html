@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} - ${site}</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="p-logo">
+<a href="index.html">
+<svg viewBox="0 0 26 18" width="104" height="72" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#b4b4b4" d="M10 1h6v1h1v2h8v3H1V4h8V2h1zM1 15h24v2H1z"/>
+<path fill="#666" d="M3 3h4v1H3zM19 3h4v1h-4z"/>
+<path fill="#3a3a3a" d="M1 7h24v8H1z"/>
+<path fill="#111" d="M10 5h6v1h1v1h1v7h-1v1h-1v1h-6v-1H9v-1H8V7h1V6h1z"/>
+<path fill="#777" d="M11 7h4v1h1v5h-1v1h-4v-1h-1V8h1z"/>
+<path fill="#002bb8" d="M11 8h4v5h-4z"/>
+<path fill="#a9c3f5" d="M11 8h2v2h-2z"/>
+</svg>
+<span>${site}</span>
+</a>
+</div>
+
+<div id="content">
+<ul id="p-cactions">
+<li class="selected"><a href="${slug}.html">page</a></li>
+<li><a href="${source}">source</a></li>
+</ul>
+<a id="jump" href="#sidebar">Jump to navigation</a>
+<h1 id="firstHeading">${title}</h1>
+<div id="bodyContent">
+${content}
+</div>
+${flow}
+</div>
+
+<div id="sidebar">
+${sidebar}
+</div>
+
+<div id="footer">
+<ul>
+<li>This page was last edited on ${date}.</li>
+<li>Content is available under <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL-3.0</a>.</li>
+<li>${site}, homebrew for the Olympus OM-D E-M10</li>
+</ul>
+</div>
+
+</body>
+</html>
