@@ -1,50 +1,32 @@
 ---
-title: Install plugins
+title: Choose plugins
 section: Guide
 order: 5
 prev: verify-boot
 next: whats-next
 ---
 
-# Install plugins
+# Choose plugins
 
-Once the loader is in, plugins are **files on the card**. You add or remove them
-by changing what's in a folder, and you don't have to flash again.
+The card you flashed from already has the plugins on it. They're files in the
+`PLUGINS` folder, so you can add or remove them without flashing again.
 
-## Put them on the card
-
-Download **[card-plugins.zip](https://github.com/em10brew/em10-fw/releases/download/r1/card-plugins.zip)**
-and unzip it to the root of the SD card. You get a `PLUGINS` folder with the eight
-`.EMP` files and a `LOAD.TXT`:
+`PLUGINS/LOAD.TXT` is the list of what to load, one per line, up to six. All eight
+plugins are in the folder, and these five load to start with:
 
 ```
-SD card root/
-  PLUGINS/
-    LOAD.TXT
-    HWCOL.EMP
-    RAWMONO.EMP
-    FILMSIM.EMP
-    SYSDUMP.EMP
-    ... (the other four are there too)
+HWCOL.EMP
+RAWMONO.EMP
+FILMSIM.EMP
+FLAT.EMP
+SYSDUMP.EMP
 ```
 
-(Or build them yourself from [em10-plugins](https://github.com/em10brew/em10-plugins).)
+Add or remove a line, then turn the camera off and on. [The plugins page](plugins)
+says what each one does.
 
-`LOAD.TXT` is a plain list, one plugin per line, in load order. The loader reads
-up to six. Edit it to choose which ones load, and remove a line to drop a plugin.
-The default set is four that don't need any extra firmware patches. The full
-catalog is on [the plugins page](plugins), including the ones that need the
-fuller reskinned firmware (like FLAT) or don't work yet (focus bracketing).
-
-## Load them
-
-Put the card in and power on. The loader reads `LOAD.TXT` at boot and loads
-what's listed. Open **Setup → Firmware** and each one now has a card on the
-Homebrew page with its settings.
-
-Try **HWCOL** first. Open it, pick a color and a range, and it keeps that color
-while everything else goes gray. The image processor does the work, so you see it
-in live view as you frame.
+If you're setting up another card, make a new zip on
+[the download page](get-the-firmware) and copy only the `PLUGINS` folder.
 
 ## Things to know
 

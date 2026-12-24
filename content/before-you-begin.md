@@ -28,13 +28,8 @@ the body will say E-M10, not E-M10 Mark II.
 - The camera, charged, with a card in it.
 - An SD card you can put files on. Any size works. It needs a FAT/FAT32
   partition, which is how the camera formats them anyway.
-- A computer running Linux (or a Linux VM / WSL). The firmware tools build and
-  run there. There's no double-click installer, you'll be using a toolchain, a
-  bit of Wine and some Python from the command line. The commands are all
-  spelled out if that's new to you.
-- **A copy of your stock firmware, kept somewhere safe.** The tools fetch a
-  clean 1.4 image for you, but keep your own copy too. You need it to recover
-  from a bad main firmware, so it's worth having twice.
+- Any computer with a web browser and a way to read the card. You don't have to
+  build anything.
 
 ## The risk
 
@@ -53,15 +48,13 @@ model, not a guarantee.
 It does **not** protect the boot region itself. If that gets overwritten, the
 updater is gone and holding OK does nothing. There are two ways to do it, a
 firmware image with a block aimed at the boot region and a bad system update file
-(`S113`). Following this guide you won't make either, because you only flash an
-image you built yourself, and the check tool shows you where every block of it
-lands so you can see it's aimed where it should be.
+(`S113`). The download in this guide does neither. It's checked against the exact file I've
+run on my camera, and all three of its blocks land in the main firmware.
 [The recovery page](recovery) explains both in full. Read that too before you
 flash.
 
 ## The steps
 
-1. Build the homebrew firmware from your stock 1.4. ([next page](get-the-firmware))
-2. Put it on a card and flash it by holding OK. ([flashing](flash-the-loader))
-3. Check it booted and find the Homebrew page. ([verifying](verify-boot))
-4. Put some plugins on the card. ([plugins](install-plugins))
+1. [Get the files](get-the-firmware).
+2. Put them on a card and [flash it](flash-the-loader) by holding OK.
+3. [Check it worked](verify-boot).

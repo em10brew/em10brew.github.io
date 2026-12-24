@@ -1,61 +1,53 @@
 ---
-title: Flash the loader
+title: Flash it
 section: Guide
 order: 3
 prev: get-the-firmware
 next: verify-boot
 ---
 
-# Flash the loader
+# Flash it
 
-This is the step that writes to the camera. It uses the camera's own firmware
-updater, the same one Olympus uses, triggered the same way, with an image you
-made. Read [the recovery page](recovery) first if you haven't. A bad main
-firmware can be recovered, but overwriting the boot region bricks the camera for
-good, and that page shows you how to check your image doesn't do that.
+This uses the camera's own firmware updater. Read [the recovery page](recovery)
+first if you haven't.
 
-## Put the firmware on the card
+## Set up the card
 
-The updater looks for a folder called `DCOLYMP` at the root of the card, with the
-image named for the model and version. For the E-M10 Mark I that's
-`E1131400.BIN`:
+Unzip **em10brew-sd-card.zip** to the root of the SD card, so it looks like this:
 
 ```
 SD card root/
   DCOLYMP/
-    E1131400.BIN      <- your OLY_E_113_1400_homebrew.BIN, renamed
+    E1131400.BIN
+  PLUGINS/
+    LOAD.TXT
+    HWCOL.EMP
+    ...
 ```
 
-Copy `patched/OLY_E_113_1400_homebrew.BIN` to the card as `DCOLYMP/E1131400.BIN`.
-The card won't be harmed, but don't use one that has your only copy of anything
-on it.
+Charge the battery first.
 
-## Flash it
+## Flash
 
 1. **Camera off.** Put the card in.
-2. **Hold the OK button** (the center of the back dial) and **power on** while
+2. **Hold OK** (the center of the back dial) and **turn the camera on** while
    holding it.
 3. The screen stays **black** and the **orange lamp on the front** comes on.
-   This is the updater running.
-4. **Do not power off while that lamp is on.** Don't pull the battery, don't open
-   the card door. This is the one moment where interrupting it matters.
-5. When it's done, the lamp **blinks rapidly**. That's the finish signal.
-6. Power the camera off.
+4. **Don't turn it off while that lamp is on.** Don't pull the battery or open the
+   card door either.
+5. When the lamp **blinks fast**, it's done. Turn the camera off.
 
-The whole thing takes a minute or two.
+It takes a minute or two.
 
-## After it finishes
+## After
 
-- Take the card out and **delete the `DCOLYMP` folder** from it, so you don't
-  reflash by accident next time that card is in the camera.
-- Keep your `OLY_E_113_1400_homebrew.BIN` somewhere, and your clean stock image
-  too.
+Take the card out and **delete the `DCOLYMP` folder**, so you don't flash it again
+by accident. Leave `PLUGINS` on the card.
 
-Power the camera back on normally and [check it worked](verify-boot).
+Put the card back, turn the camera on normally and [check it worked](verify-boot).
 
 ## If the screen stays black on a normal boot
 
-Power off, put a **clean stock** `E1131400.BIN` in `DCOLYMP` on the card, and
-flash again holding OK. A loader build should never need this, but it's how you
-get back from a bad main firmware. It can't bring back an overwritten boot
+Unzip **em10-stock-recovery.zip** to the card and flash that the same way, holding
+OK. That brings back a bad main firmware. It can't bring back an overwritten boot
 region. See [recovery](recovery).

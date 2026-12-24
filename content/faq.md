@@ -10,10 +10,9 @@ order: 2
 
 It can. Flashing firmware always can. A bad main firmware is recoverable on this
 camera, by holding OK at power-on with a good image on the card. Overwriting the
-boot region is not recoverable, and it bricks the camera for good. The tools
-don't stop you from making that write, so only flash an image you built yourself
-or a clean stock one, and check where its blocks land first.
-[The guide](before-you-begin) covers how. Keep a clean stock firmware, and read
+boot region is not recoverable, and it bricks the camera for good. The
+download in [the guide](before-you-begin) doesn't touch it. Don't flash firmware
+files from strangers, because the camera won't stop a bad one. Keep a clean stock firmware, and read
 [recovery](recovery) before you flash.
 
 ## Which cameras does it work on?
@@ -25,15 +24,14 @@ ideas would port, but every address here is specific to the Mark I's 1.4 image.
 ## Is this legal?
 
 You're modifying a camera you own, with tools that are freely licensed, for
-yourself. Nobody hands you Olympus's firmware, you combine the loader with a copy
-you fetch yourself. Other camera homebrew projects work the same way. Nothing
+yourself. This site doesn't host Olympus's firmware, you give the download page a
+copy and it adds the changes. Other camera homebrew projects work the same way. Nothing
 here is endorsed by OM Digital Solutions, and you do it at your own risk.
 
 ## Can I undo it? Go back to stock?
 
-Yes. Flash a clean stock 1.4 image the same way you flashed the homebrew one
-(hold OK), and the camera is back to normal. Keep your stock
-`OLY_E_113_1400_0000_0000.BIN` for this.
+Yes. Unzip `em10-stock-recovery.zip` from [the download page](get-the-firmware) to
+a card and flash it the same way (hold OK), and the camera is back to normal.
 
 ## Do I need to solder anything / open the camera?
 

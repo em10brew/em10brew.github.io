@@ -8,23 +8,17 @@ next: install-plugins
 
 # Check it worked
 
-Power on normally (no OK held). The camera should come up exactly as it always
-did, with the same shooting screen and the same menus. The loader doesn't show
-anything until you open its page.
+Turn the camera on normally (no OK held). The menus should have new colors and a
+new font.
 
-## Find the Homebrew page
-
-The loader takes over the **Firmware** screen in Setup:
+Now open the **Firmware** screen in Setup:
 
 > **MENU → Setup (the wrench tab) → Firmware**
 
-Where that used to show version numbers, you now get the **Homebrew page**. It's
-a column of cards, one per plugin found on the card, with the loader's build name
-in the corner. On a fresh install with no plugins on the card yet, it'll be
-mostly empty, which is correct. There's a Firmware card there too if you want the
-old version screen.
+![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
-If you see that page, the loader is in and running.
+That's the **Homebrew page**, with a card for each plugin. If you see it, the
+loader is running. The corner says `adabit51`, which is the version of the loader.
 
 ## Moving around the page
 
@@ -35,14 +29,19 @@ If you see that page, the loader is in and running.
 
 Nothing here writes to the camera. You can poke at it freely.
 
-## If the Firmware screen looks normal
+## Try one
 
-If Setup → Firmware still shows version numbers, the loader didn't take. The
-camera is fine, but the flash didn't do what it should. Double-check you flashed
-the `_homebrew.BIN` you built and that `cardfw.py verify` passed on it with every
-block at `0x40300000` or higher, and flash it again. If it keeps happening, post
-what you did on the
+Open **Colour splash**, pick a color and leave the page. Everything else goes gray
+in live view, and in the pictures you take.
+
+![A rainbow bag, taken normally](images/bag-color.jpg)
+
+![The same bag with only blue kept](images/bag-splash.jpg)
+
+## If the Firmware screen still shows version numbers
+
+The flash didn't take, and the camera is still on the old firmware. Check that the
+card has `DCOLYMP/E1131400.BIN` on it and flash it again. If it keeps happening,
+post what you did on the
 [forum thread](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/)
-or open a Discussion. That's a useful bug report.
-
-Next is [putting some plugins on it](install-plugins).
+or open a Discussion.

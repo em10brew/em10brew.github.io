@@ -8,9 +8,8 @@ order: 7
 
 A bad **main firmware** is recoverable. A write to the **boot region** is not, and
 it bricks the camera for good. Following [the guide](before-you-begin) you'll only
-flash main-firmware images you built and checked, so you won't make the bad kind.
-The tools don't enforce that though, you have to run the check and read it
-yourself, so you should understand both.
+flash a main-firmware image that's checked against one known file, so you won't
+make the bad kind. If you flash anything else, checking it is up to you.
 
 ## How the camera recovers
 
@@ -28,9 +27,9 @@ homebrew, only replaces the main image and two others above it. So:
 > `E1131400.BIN` on the card flashes a working image over the broken one.
 
 You run it the same way as a normal flash. Hold OK, the screen stays black, the
-orange lamp comes on, and you wait for the fast blink. Keep a clean stock
-`OLY_E_113_1400_0000_0000.BIN` (packed as `DCOLYMP\E1131400.BIN`) around for
-this.
+orange lamp comes on, and you wait for the fast blink. Keep the
+`em10-stock-recovery.zip` from [the download page](get-the-firmware) for this. It's
+the stock firmware, already named the way the camera wants it.
 
 This is one recovery path, verified on the model this project is built around. It
 doesn't cover every possible failure, and it doesn't cover the boot region.
@@ -59,10 +58,11 @@ unless you know exactly what you're doing.
 
 So follow these every time:
 
-- **Only flash an image you built yourself**, or a clean stock one. Never flash a
+- **Only flash the one from [the download page](get-the-firmware)**, one you built
+  yourself, or a clean stock one. Never flash a
   `.BIN` from someone you don't fully trust. A hand-crafted one can aim at a
   boot stage and nothing in the tools will stop it.
-- **Run `cardfw.py verify` and read the addresses.** Every block should target
+- **If you built it, run `cardfw.py verify` and read the addresses.** Every block should target
   `0x40300000` or higher (the main image and the blocks above it). A stock or
   homebrew E-M10 update is three blocks, at `0x40300000`, `0x41500000` and
   `0x42d00000`. Anything lower is a boot-region write, so do not flash it.

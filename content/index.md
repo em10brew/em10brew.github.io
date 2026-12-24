@@ -19,9 +19,12 @@ I bought the camera cheap in October 2026 and spent the month taking its firmwar
 apart instead of taking pictures with it. None of the Mark I had been documented
 before. It's all here for other people to build on.
 
+![The Homebrew page on an E-M10](images/homebrew-page.jpg)
+
 ## I want to run it on my camera
 
-The guide goes from a stock camera to a working loader. Read the recovery page
+The guide goes from a stock camera to a working loader. You don't have to build
+anything. Read the recovery page
 before you flash anything, because overwriting the boot region bricks the camera
 for good.
 
@@ -57,10 +60,8 @@ damaged:
 - **Overwriting the boot region is not.** That's where the updater lives, so
   holding OK stops working and the camera is bricked for good.
 
-Following [the guide](before-you-begin) you won't write to the boot region. You
-only flash images you built, and the check tool shows you where every block lands
-before you do. The tool won't stop you from flashing a bad one, so read
-[recovery](recovery) first.
+[The guide](before-you-begin) doesn't write to the boot region. Read
+[recovery](recovery) before you flash anything else.
 
 ## Helping out
 

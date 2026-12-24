@@ -9,7 +9,7 @@ order: 2
 A plugin is a small C program the loader runs on the camera, off the SD card.
 There are eight. The `.EMP` files and a `LOAD.TXT` go in `PLUGINS` on the card;
 at power-on the loader reads up to six and gives each one a card on the Homebrew
-page. [Install plugins](install-plugins) has the steps, and
+page. [Choose plugins](install-plugins) has the steps, and
 [the loader](the-loader) covers writing your own.
 
 | Plugin | What it does | Status |
@@ -20,19 +20,23 @@ page. [Install plugins](install-plugins) has the steps, and
 | **rawmono** | Monochrome straight off the raw sensor, one photosite per pixel, no demosaic. Split across all three cores, about 3.2s a frame. | works |
 | **filmsim** | Six film looks (Chrome, Gold, Bleach, Cross, Teal, Faded) and three strengths of grain. Runs on the CPU, so expect to wait. | loads, pictures not checked yet |
 | **sysdump** | Dumps the flash regions that aren't in Olympus's update file to the card. How the boot code got pulled. A dump has your camera's serials and stored Wi-Fi in it, so keep it to yourself. | works |
-| **flat** | A flat profile for grading. Takes the color down in the image processor under a "Flat" Picture Mode. | needs the reskin build \* |
-| **focusbkt** | Focus bracketing. Steps the lens between shots so a stack can be combined on a computer. | doesn't work yet \*\* |
+| **flat** | A flat profile for grading. Pick Flat in the Picture Mode list and it takes the color down further in the image processor. | loads, pictures not checked yet |
+| **focusbkt** | Focus bracketing. Steps the lens between shots so a stack can be combined on a computer. | doesn't work yet \* |
 
-\* FLAT needs the `picture-modes` firmware patch, which the
-[plain build](get-the-firmware) leaves out, so there it loads but does nothing.
-The reskinned `build.sh` firmware has it.
-
-\*\* The whole path runs in [the emulator](the-emulator) and the plugin loads on
+\* The whole path runs in [the emulator](the-emulator) and the plugin loads on
 the camera, but the lens doesn't move. If you know why mode-4 lens pulses get
 refused on this generation, [say so](https://github.com/em10brew/em10-plugins/issues/1).
 
-The default `LOAD.TXT` loads hwcol, rawmono, filmsim and sysdump, which don't
-need any extra firmware patches. Add the others by editing `LOAD.TXT`.
+The card zip from [the guide](get-the-firmware) has all eight, and loads hwcol,
+rawmono, filmsim, flat and sysdump. [Choose plugins](install-plugins) says how to
+change that.
+
+![Colour splash on the Homebrew page](images/emu-homebrew.png)
+
+You can also pick a splash color or Raw Mono straight from the Picture Mode list,
+without opening the Homebrew page:
+
+![Splash Pink in the Picture Mode list on the camera](images/splash-mode.jpg)
 
 ## The ninth one
 

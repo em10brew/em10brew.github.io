@@ -14,6 +14,8 @@ and you can open the menus and move around in them.
 I wrote it because testing on the camera means a flash every time you change the
 firmware, and a camera that won't boot tells you nothing about why.
 
+![The Homebrew page in the emulator](images/emu-homebrew.png)
+
 ## What it's good for
 
 - **Menus and anything drawn.** The firmware draws its own screens and the

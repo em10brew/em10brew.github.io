@@ -35,8 +35,7 @@ hardware-register pass, on a shot), and read and write the camera's own
 machinery. The loader does the loading, the relocation and the UI.
 
 The smallest plugins are a page of C. `flat.c` and `hwkey.c` are about eighty
-lines each, they register a setting or two and do something on a callback. The
-biggest is a TLS uploader. If you can write a little C, you can write one. Start
+lines each, they register a setting or two and do something on a callback. If you can write a little C, you can write one. Start
 from `flat/flat.c` or `hwkey/hwkey.c` in
 [em10-plugins](https://github.com/em10brew/em10-plugins) and read `em10.h`.
 
@@ -55,11 +54,10 @@ unaligned access, and if you run it with `EMU_MISALIGN=stop` it quits on the
 first, so you catch it offline. If you port any of this to another body, watch
 for those two.
 
-## The reskinned firmware
+## What it looks like
 
-The plain install keeps the camera's normal look. There's also a fuller build,
-`tools/build.sh` in [em10-fw](https://github.com/em10brew/em10-fw), that
-recolors the menus, swaps the font and flattens the icons as well as installing
-the loader. It needs a few more things on your machine (fonts, `resvg`, the
-Material Symbols set), which is why the [guide](get-the-firmware) uses the plain
-build. The reskin is a matter of taste, and the loader is the same either way.
+![Film looks open on the Homebrew page](images/emu-film.png)
+
+Each plugin gets a card with its own settings. This is the page in
+[the emulator](the-emulator), running the same firmware as
+[the download](get-the-firmware).
