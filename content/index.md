@@ -19,7 +19,7 @@ I bought the camera cheap in October 2026 and spent the month taking its firmwar
 apart instead of taking pictures with it. None of the Mark I had been documented
 before. It's all here for other people to build on.
 
-![The Homebrew page on an E-M10](images/homebrew-page.jpg)
+<p><img src="images/homebrew-small.jpg" width="340" alt="The Homebrew page on an E-M10"></p>
 
 ## I want to run it on my camera
 

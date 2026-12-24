@@ -49,11 +49,3 @@ useful ten minutes you can spend on the project right now. I'd like to know
 whether the shell comes up, and whether it opens a network or expects a stored
 one. Post it on the
 [forum](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/).
-
-## A warning
-
-The debug shell is unauthenticated, and where this opens a Wi-Fi network, that
-network is **open**. Anyone in range can reach a shell that can touch flash, so do
-it at home, not in a café. The `flash` and `file` commands can do permanent
-damage, and holding OK at power-on won't fix an overwritten
-[boot region](recovery). Stick to the harmless commands first.
