@@ -73,9 +73,8 @@ It walks the packed image with the exact checks the camera's own updater runs.
 The last line should read **all checks pass**, three blocks, model `0x1130`. If
 it doesn't, stop and don't flash it.
 
-Read the block addresses it prints too, because an image aimed at the boot region
-can still pass, and flashing one bricks the camera for good. Every block should
-be at `0x40300000` or higher. [Recovery](recovery) explains why.
+If it says `REFUSED`, a block is aimed at the boot region, and flashing that bricks
+the camera for good. [Recovery](recovery) explains why.
 
 ## What you end up with
 

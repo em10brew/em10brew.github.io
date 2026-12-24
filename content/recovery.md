@@ -51,21 +51,20 @@ a flash volume before it writes, so a bad one there bricks the camera too. A
 normal firmware file is `E113????.BIN`. You never want an `S113` on the card
 unless you know exactly what you're doing.
 
-> **`cardfw.py` does not stop you.** It is a *check*, not a lock. `cardfw.py
-> verify` walks an image and prints the flash address every block targets, but it
-> will pack and "pass" a block aimed anywhere. You have to read the addresses and
-> refuse a bad one yourself.
+> **`cardfw.py` refuses these files, but the camera doesn't.** `cardfw.py verify`
+> and `cardfw.py pack` stop at a block that would write to the boot region and say
+> which one it is. That only helps if you run it. `--allow-boot-write` turns the
+> check off, so don't use it on anything you're going to flash.
 
 So follow these every time:
 
 - **Only flash the one from [the download page](get-the-firmware)**, one you built
   yourself, or a clean stock one. Never flash a
   `.BIN` from someone you don't fully trust. A hand-crafted one can aim at a
-  boot stage and nothing in the tools will stop it.
-- **If you built it, run `cardfw.py verify` and read the addresses.** Every block should target
-  `0x40300000` or higher (the main image and the blocks above it). A stock or
-  homebrew E-M10 update is three blocks, at `0x40300000`, `0x41500000` and
-  `0x42d00000`. Anything lower is a boot-region write, so do not flash it.
+  boot stage and the camera won't stop it.
+- **If you built it, run `cardfw.py verify` first.** If it says `REFUSED`, do not
+  flash the file. A stock or homebrew E-M10 update is three blocks, at
+  `0x40300000`, `0x41500000` and `0x42d00000`.
 - Never put an `S113` file on the card unless replacing the boot region is
   exactly what you mean to do.
 - Keep two copies of a clean stock firmware.
