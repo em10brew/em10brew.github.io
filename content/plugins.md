@@ -18,9 +18,9 @@ page. [Choose plugins](install-plugins) has the steps, and
 | **partcol** | Partial color on the CPU, through the e-Portrait develop route. Slower, with softer edges, hue instead of a box, B&W filters and a tone setting for the gray. | works |
 | **hwkey** | A thin shell over the color-key registers, with fifteen presets. For poking at the hardware, not for pictures. | works |
 | **rawmono** | Monochrome straight off the raw sensor, one photosite per pixel, no demosaic. Split across all three cores, about 3.2s a frame. | works |
-| **filmsim** | Six film looks (Chrome, Gold, Bleach, Cross, Teal, Faded) and three strengths of grain. Runs on the CPU, so expect to wait. | loads, pictures not checked yet |
+| **filmsim** | Six film looks (Chrome, Gold, Bleach, Cross, Teal, Faded) and three strengths of grain. Runs on the CPU, so expect to wait. | works |
 | **sysdump** | Dumps the flash regions that aren't in Olympus's update file to the card. How the boot code got pulled. A dump has your camera's serials and stored Wi-Fi in it, so keep it to yourself. | works |
-| **flat** | A flat profile for grading. Pick Flat in the Picture Mode list and it takes the color down further in the image processor. | loads, pictures not checked yet |
+| **flat** | A flat profile for grading. Pick Flat in the Picture Mode list and it takes the color down further in the image processor. | works |
 | **focusbkt** | Focus bracketing. Steps the lens between shots so a stack can be combined on a computer. | doesn't work yet \* |
 
 \* The whole path runs in [the emulator](the-emulator) and the plugin loads on

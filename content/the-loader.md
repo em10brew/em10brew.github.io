@@ -39,21 +39,6 @@ lines each, they register a setting or two and do something on a callback. If yo
 from `flat/flat.c` or `hwkey/hwkey.c` in
 [em10-plugins](https://github.com/em10brew/em10-plugins) and read `em10.h`.
 
-## A detail that cost three builds
-
-The MN103 faults on a 32-bit read from an address that isn't a multiple of four,
-and the firmware's own startup copies code into RAM section by section, skipping
-the padding between sections. I made a mistake with each of those early on. One
-was relocating a plugin with unaligned writes, and the other was putting the
-loader in padding that never gets copied. Both gave me a camera that came up to a
-blank screen with nothing obviously wrong in the image.
-
-Both are handled now. The loader relocates a byte at a time, and the install
-extends the copy table so the padding comes along. The emulator also logs every
-unaligned access, and if you run it with `EMU_MISALIGN=stop` it quits on the
-first, so you catch it offline. If you port any of this to another body, watch
-for those two.
-
 ## What it looks like
 
 ![Film looks open on the Homebrew page](images/emu-film.png)
