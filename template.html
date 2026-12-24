@@ -4,20 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} - ${site}</title>
+<script>
+// before the css, so a saved theme doesn't flash
+try {
+	var saved = localStorage.getItem('theme');
+	if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+} catch (e) {}
+</script>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d181f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ebe0f2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div id="p-logo">
 <a href="index.html">
-<svg viewBox="0 0 26 18" width="104" height="72" shape-rendering="crispEdges" aria-hidden="true">
-<path fill="#b4b4b4" d="M10 1h6v1h1v2h8v3H1V4h8V2h1zM1 15h24v2H1z"/>
-<path fill="#666" d="M3 3h4v1H3zM19 3h4v1h-4z"/>
-<path fill="#3a3a3a" d="M1 7h24v8H1z"/>
-<path fill="#111" d="M10 5h6v1h1v1h1v7h-1v1h-1v1h-6v-1H9v-1H8V7h1V6h1z"/>
-<path fill="#777" d="M11 7h4v1h1v5h-1v1h-4v-1h-1V8h1z"/>
-<path fill="#002bb8" d="M11 8h4v5h-4z"/>
-<path fill="#a9c3f5" d="M11 8h2v2h-2z"/>
+<svg viewBox="0 0 64 64" width="96" height="96" aria-hidden="true">
+<path class="logo-steam" d="M20 16c-3-3 3-4 0-7s3-4 0-7M31 16c-3-3 3-4 0-7s3-4 0-7"/>
+<path class="logo-handle" d="M47 33h5a7 7 0 0 1 7 7v4a7 7 0 0 1-7 7h-5"/>
+<path class="logo-top" d="M38 20h6a2 2 0 0 1 2 2v2h-10v-2a2 2 0 0 1 2-2zM9 23h36a5 5 0 0 1 5 5v4H4v-4a5 5 0 0 1 5-5z"/>
+<path class="logo-body" d="M4 31h46v21a10 10 0 0 1-10 10H14A10 10 0 0 1 4 52z"/>
+<circle class="logo-lens" cx="27" cy="43" r="14.5"/>
+<circle class="logo-glass" cx="27" cy="43" r="11.5"/>
+<path class="logo-blades" d="M31.7 44.0L23.0 53.8M28.5 47.6L15.7 44.9M23.8 46.6L19.6 34.2M22.3 42.0L31.0 32.2M25.5 38.4L38.3 41.1M30.2 39.4L34.4 51.8"/>
+<path class="logo-lens" d="M31.7 44.0L28.5 47.6L23.8 46.6L22.3 42.0L25.5 38.4L30.2 39.4z"/>
 </svg>
 <span>${site}</span>
 </a>
@@ -27,6 +39,9 @@
 <ul id="p-cactions">
 <li class="selected"><a href="${slug}.html">page</a></li>
 <li><a href="${source}">source</a></li>
+<li class="theme"><button id="theme-toggle" type="button" hidden>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg>
+</button></li>
 </ul>
 <a id="jump" href="#sidebar">Jump to navigation</a>
 <h1 id="firstHeading">${title}</h1>
@@ -48,5 +63,30 @@ ${sidebar}
 </ul>
 </div>
 
+<script>
+(function () {
+	var root = document.documentElement, button = document.getElementById('theme-toggle');
+	var system = matchMedia('(prefers-color-scheme: light)');
+	var icons = {
+		dark: 'M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z',
+		light: 'M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'
+	};
+	function current() { return root.dataset.theme || (system.matches ? 'light' : 'dark'); }
+	function draw() {
+		var label = 'Switch to ' + (current() === 'dark' ? 'light' : 'dark') + ' mode';
+		button.querySelector('path').setAttribute('d', icons[current()]);
+		button.setAttribute('aria-label', label);
+		button.title = label;
+	}
+	button.onclick = function () {
+		root.dataset.theme = current() === 'dark' ? 'light' : 'dark';
+		try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+		draw();
+	};
+	system.addEventListener('change', draw);
+	draw();
+	button.hidden = false;
+})();
+</script>
 </body>
 </html>

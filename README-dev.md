@@ -21,3 +21,8 @@ doesn't exist turns red and the build prints a warning.
 
 Images go in `content/images/`, linked as `![alt](images/name.png)`.
 Sidebar sections and outside links are in `nav.yml`.
+
+Colors, corner sizes and font names are in `tokens.css`, the layout is in
+`style.css`, and the fonts are in `fonts/`.
+
+The logo is in `logo/`. `template.html` has its own copy so it can follow the theme.

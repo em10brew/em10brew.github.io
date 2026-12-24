@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<style>.logo-handle,.logo-blades,.logo-steam{fill:none;stroke-linecap:round}.logo-handle{stroke-width:5}.logo-blades{stroke-width:1.7}.logo-steam{stroke-width:3}.logo-handle{stroke-width:3.5}.logo-top{fill:#908caa}.logo-handle{stroke:#908caa}.logo-body{fill:#524f67}.logo-lens{fill:#0d181f}.logo-blades{stroke:#0d181f}.logo-glass{fill:#cc7e97}.logo-steam{stroke:#ebbcba}@media(prefers-color-scheme:light){.logo-top{fill:#4d4056}.logo-handle{stroke:#4d4056}.logo-body{fill:#a698b0}.logo-lens{fill:#180b21}.logo-blades{stroke:#180b21}.logo-glass{fill:#994866}.logo-steam{stroke:#9d4844}}</style>
+<path class="logo-handle" d="M24 12h2.5a3.5 3.5 0 0 1 3.5 3.5v5a3.5 3.5 0 0 1-3.5 3.5H24"/>
+<path class="logo-top" d="M17 2h5a1 1 0 0 1 1 1v2h-7V3a1 1 0 0 1 1-1zM4 4h18a4 4 0 0 1 4 4v3H0V8a4 4 0 0 1 4-4z"/>
+<path class="logo-body" d="M0 10h26v14a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z"/>
+<circle class="logo-lens" cx="13" cy="19" r="9"/>
+<circle class="logo-glass" cx="13" cy="19" r="6.5"/>
+<circle class="logo-lens" cx="13" cy="19" r="2.5"/>
+</svg>

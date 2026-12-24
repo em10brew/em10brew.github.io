@@ -304,9 +304,8 @@ def sidebar(nav, pages, current):
 
 
 def flow(page, pages):
-    # U+FE0E stops phones drawing the arrows as emoji
     buttons = ""
-    for key, text in (("prev", "\u25c0\ufe0e {}"), ("next", "{} \u25b6\ufe0e")):
+    for key, text in (("prev", "&lt;- {}"), ("next", "{} -&gt;")):
         slug = page.get(key)
         if not slug:
             continue
@@ -355,7 +354,10 @@ def main():
         ), "utf-8")
         print(f"site/{slug}.html")
 
-    shutil.copy(ROOT / "style.css", SITE)
+    for css in ("tokens.css", "style.css"):
+        shutil.copy(ROOT / css, SITE)
+    shutil.copytree(ROOT / "fonts", SITE / "fonts")
+    shutil.copy(ROOT / "logo/favicon.svg", SITE)
     for f in CONTENT.rglob("*"):
         if f.is_file() and f.suffix != ".md":
             dest = SITE / f.relative_to(CONTENT)
