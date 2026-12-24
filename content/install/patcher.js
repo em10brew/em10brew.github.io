@@ -1,10 +1,11 @@
 // Runs entirely in the browser: stock 1.4 in, SD card zip out.
 const STOCK = '84d81b2dbd80ea2e94ec70e35acbba0e3193ccee8b51db14976fd0d9c4e3590c';
-const BUILT = 'd8313b19afbfb0ce7ae837257f31d6b05dae8d45954a99b1cab3847069febca8';
+const BUILT = 'a0d20b6f2bc68180761a92e1865cf3ebf3300b46db4cd490c0a24d28d1fb77c6';
 const SIZE = 70254592;
 const PLUGINS = ['HWCOL', 'RAWMONO', 'FILMSIM', 'FLAT', 'SYSDUMP', 'PARTCOL', 'HWKEY', 'FOCUSBKT'];
-const LOAD = '# one plugin per line, loaded in this order (up to 6)\r\n' +
-	PLUGINS.slice(0, 5).map(p => p + '.EMP\r\n').join('');
+// Blank until a plugin starts. The camera saves a change to a file at once, but
+// a new file only when it's switched off, so it has to be on the card already.
+const STARTING = ' '.repeat(62) + '\r\n';
 
 const sha256 = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))]
 	.map(x => x.toString(16).padStart(2, '0')).join('');
@@ -167,13 +168,13 @@ async function build(input, base, say) {
 	if (await sha256(fw) !== STOCK) throw Error("That isn't the stock E-M10 Mark I 1.4 firmware. Nothing was made.");
 	const stock = fw.slice();
 	say('Adding the loader...');
-	const gz = (await get(base, 'adabit53.xor.gz')).body.pipeThrough(new DecompressionStream('gzip')).getReader();
+	const gz = (await get(base, 'adabit55.xor.gz')).body.pipeThrough(new DecompressionStream('gzip')).getReader();
 	let at = 0;
 	for (let r; !(r = await gz.read()).done;) for (let i = 0; i < r.value.length; i++) fw[at++] ^= r.value[i];
 	if (at !== SIZE || await sha256(fw) !== BUILT) throw Error('The finished firmware failed its check. Reload the page and try again.');
 	const files = [['DCOLYMP/E1131400.BIN', fw]];
 	for (const p of PLUGINS) files.push(['PLUGINS/' + p + '.EMP', new Uint8Array(await (await get(base, p + '.EMP')).arrayBuffer())]);
-	files.push(['PLUGINS/LOAD.TXT', new TextEncoder().encode(LOAD)]);
+	files.push(['PLUGINS/STARTING.TXT', new TextEncoder().encode(STARTING)]);
 	return { card: zip(files), recovery: zip([['DCOLYMP/E1131400.BIN', stock]]) };
 }
 
@@ -190,7 +191,7 @@ if (typeof document !== 'undefined') {
 			const out = await build(new Uint8Array(await f.arrayBuffer()), 'install/', say);
 			link('patch-card', out.card); link('patch-recovery', out.recovery);
 			$('patch-done').hidden = false;
-			say('Done. The firmware matches the build that was tested on a camera.');
+			say('Done. The firmware checked out.');
 		} catch (err) { say(err.message); }
 	});
 } else if (typeof module !== 'undefined') module.exports = { build, unlzma };

@@ -20,8 +20,8 @@ SD card root/
   DCOLYMP/
     E1131400.BIN
   PLUGINS/
-    LOAD.TXT
     HWCOL.EMP
+    FILMSIM.EMP
     ...
 ```
 

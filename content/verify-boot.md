@@ -18,20 +18,22 @@ Now open the **Firmware** screen in Setup:
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
 That's the **Homebrew page**, with a card for each plugin. If you see it, the
-loader is running. The corner says `adabit51`, which is the version of the loader.
+loader is running. The corner says `adabit55`, which is the version of the loader.
+The photo is of an older version, so your page has different logos.
 
 ## Moving around the page
 
 - **Up / Down**: move between cards.
 - **OK**: open a plugin's settings.
-- **Left / Right**: change a setting's value.
+- **Left / Right**: change a setting's value. The top one, **Load at start**,
+  switches the plugin on or off.
 - **MENU**: back out to the list, and again to leave.
 
 Nothing here writes to the camera. You can poke at it freely.
 
 ## Try one
 
-Open **Colour splash**, pick a color and leave the page. Everything else goes gray
+Open **Color splash**, pick a color and leave the page. Everything else goes gray
 in live view, and in the pictures you take.
 
 ![A rainbow bag, taken normally](images/bag-color.jpg)

@@ -12,6 +12,9 @@ You need one file from somewhere else, the stock 1.4 firmware. This page turns i
 into a zip with everything that goes on the SD card. It runs in your browser and
 nothing is uploaded.
 
+If you already have an older version, this is also how you update. Copy the new
+`PLUGINS` files over the old ones and your settings stay.
+
 ## 1. Download the stock firmware
 
 [OLY_E_113_1400_0000_0000.BIN.lzma](http://xdel.ru/downloads/olympus-firmware/original/em10/OLY_E_113_1400_0000_0000.BIN.lzma)
@@ -42,8 +45,7 @@ safe.
 
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
-It's the build I've had on my own camera since October. On top of the
-[loader](the-loader) it has:
+It's `adabit55`. On top of the [loader](the-loader) it has:
 
 - recolored menus with a different font and flat icons
 - Splash, Raw Mono and Flat in the Picture Mode list

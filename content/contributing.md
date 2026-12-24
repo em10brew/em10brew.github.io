@@ -43,9 +43,8 @@ or in GitHub Discussions. "I did X and got Y" is a contribution.
 
 ## If you write code
 
-- A plugin is small. Start from `flat/flat.c` in
-  [em10-plugins](https://github.com/em10brew/em10-plugins) and `em10.h`, then
-  open a pull request. If it does something new on the hardware, write up *how*
+- A plugin is small. [Write a plugin](write-a-plugin) gets you a working one to
+  change, then open a pull request. If it does something new on the hardware, write up *how*
   so the next person doesn't start from zero.
 - Test in [the emulator](the-emulator) before you flash. It catches the mistakes
   that cost a flash cycle.

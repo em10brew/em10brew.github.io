@@ -33,13 +33,14 @@ for good.
 ## What's here
 
 - **[The loader](the-loader)**: you patch it into the firmware once. After that
-  it reads plugins off the SD card every time the camera powers on, and gives
+  it finds the plugins on the SD card every time the camera powers on, and gives
   them a page of their own under Setup. You don't need to reflash to try a new
   one.
 - **[Plugins](plugins)**: partial color done in the image processor's own
   hardware, raw monochrome, film looks, a flat profile, and a tool that dumps
-  flash to the card. There are eight of them, and an SDK to write your own. The
-  whole SDK is one header, and the smallest plugins are a page of C.
+  flash to the card. There are eight of them, and you can
+  [write your own](write-a-plugin). The whole SDK is one header, and the smallest
+  plugins are a page of C.
 - **[The emulator](the-emulator)**: em10emu boots the camera's firmware image on
   all three cores and draws its menus on your PC, so you can check a change
   before you flash it.

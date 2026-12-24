@@ -1,7 +1,7 @@
 ---
 title: The emulator
 section: Reference
-order: 3
+order: 4
 ---
 
 # The emulator
@@ -24,8 +24,9 @@ firmware, and a camera that won't boot tells you nothing about why.
 - **Booting.** It loads memory the way the camera does, so a patch that would
   stop the camera starting usually stops here first.
 - **Plugins.** The loader runs, reads plugins off a card image and draws the
-  Homebrew page. The self-tests run a CPU plugin on a test picture and check the
-  result byte for byte against the same code built for the PC.
+  Homebrew page. The self-tests run every plugin's code on a test picture or a set
+  of hardware registers, and check the result byte for byte against the same code
+  built for the PC.
 - **The card updater.** Given a dump of your own camera's boot code, it can run
   the hold-OK update against a card image. That's how I found the boot-region
   write on [the recovery page](recovery) that bricks the camera for good.
@@ -43,8 +44,8 @@ It can play back JPEGs that are already on the card image, because that much of
 the image processor is modeled.
 
 So it's for UI, boot and logic. Anything that changes how a picture comes out has
-to be checked on a camera. The hardware color plugins never even get called
-here.
+to be checked on a camera. The firmware never calls the hardware color plugins
+here, so their self-test calls them itself.
 
 ## The mistakes it catches
 

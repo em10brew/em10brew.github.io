@@ -1,7 +1,7 @@
 ---
 title: Build it yourself
 section: Reference
-order: 6
+order: 7
 ---
 
 # Build it yourself
@@ -14,7 +14,7 @@ it.
 
 - Linux (a VM or WSL is fine), with **git**, **python3**, **wine** and the usual
   build basics (gcc, make, curl, xz).
-- No camera C toolchain. The loader is pre-built in the release, so you're only
+- No camera C compiler. The loader is pre-built in the release, so you're only
   *packing* firmware here, not compiling for the camera.
 
 ## 1. Get the tools and a clean firmware
@@ -33,7 +33,7 @@ can't reach the firmware mirror or gnu.org from your network, grab a clean 1.4
 
 ## 2. Drop in the loader and plugins
 
-Download the **[r1 release](https://github.com/em10brew/em10-fw/releases/tag/r1)**.
+Download the **[r3 release](https://github.com/em10brew/em10-fw/releases/tag/r3)**.
 It has the loader blobs and the built plugins. Put the loader where the patcher
 looks for it, and keep the plugins for later:
 
@@ -46,8 +46,8 @@ cp /path/to/release/loader.sym  plugins/build/
 ```
 
 (If you'd rather build the loader yourself, that's
-[em10-loader](https://github.com/em10brew/em10-loader), and you'll need the MN103
-GCC for it.)
+[em10-loader](https://github.com/em10brew/em10-loader). The compiler for it is in
+[em10-toolchain](https://github.com/em10brew/em10-toolchain), ready to download.)
 
 ## 3. Stitch the loader into the firmware
 
@@ -80,7 +80,7 @@ be at `0x40300000` or higher. [Recovery](recovery) explains why.
 ## What you end up with
 
 **This exact build hasn't been flashed to a camera yet.** It passes the updater's
-checks and boots in [the emulator](the-emulator), where the default plugins load.
+checks and boots in [the emulator](the-emulator), where the plugins load.
 The camera this was developed on runs a build with more patches in it.
 
 `patched/OLY_E_113_1400_homebrew.BIN` is a complete 1.4 firmware, identical to
