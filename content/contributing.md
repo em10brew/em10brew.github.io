@@ -39,7 +39,10 @@ or in GitHub Discussions. "I did X and got Y" is a contribution.
   built yet.
 - **Other bodies.** The *shapes* here transfer to the rest of the TruePic VII
   generation, but the addresses don't. Porting the loader to an E-M10 II or a
-  Pen-F is a big job, and the traps are documented.
+  Pen-F is a big job, and the traps are documented. The E-M10 III and IV use a
+  newer chip. [Their firmware has been compared with the Mark I's](https://github.com/em10brew/em10-fw/blob/main/notes/em10mk3-mk4.md),
+  but nothing runs on them, and nobody knows yet how they recover from a bad
+  flash. Don't flash a modified image on one.
 
 ## If you write code
 
