@@ -21,8 +21,8 @@ It lives in **[em10-loader](https://github.com/em10brew/em10-loader)**.
 2. It skips the ones that are switched off, damaged or made for other firmware.
 3. It loads the rest (up to 16) into a shared block of RAM, fixes up their
    addresses, and calls each one's entry point.
-4. Every plugin gets a card on the **Homebrew page** (Setup → Firmware, which the
-   loader takes over). If one didn't load, its card says why.
+4. Every plugin gets a card on the **Homebrew page** (Setup → Homebrew, where
+   Firmware used to be). If one didn't load, its card says why.
 
 After the first flash you change what the camera does by changing files in a
 folder.

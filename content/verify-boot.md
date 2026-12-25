@@ -11,9 +11,9 @@ next: install-plugins
 Turn the camera on normally (no OK held). The menus should have new colors and a
 new font.
 
-Now open the **Firmware** screen in Setup:
+Now open the **Homebrew** screen in Setup. It takes the place of the Firmware one:
 
-> **MENU → Setup (the wrench tab) → Firmware**
+> **MENU → Setup (the wrench tab) → Homebrew**
 
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
@@ -40,7 +40,7 @@ in live view, and in the pictures you take.
 
 ![The same bag with only blue kept](images/bag-splash.jpg)
 
-## If the Firmware screen still shows version numbers
+## If Setup still says Firmware
 
 The flash didn't take, and the camera is still on the old firmware. Check that the
 card has `DCOLYMP/E1131400.BIN` on it and flash it again. If it keeps happening,

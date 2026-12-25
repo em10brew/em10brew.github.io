@@ -21,7 +21,7 @@ in there. These four start switched on:
 
 To switch one on or off:
 
-1. Open **MENU → Setup → Firmware**, choose the plugin and press **OK**.
+1. Open **MENU → Setup → Homebrew**, choose the plugin and press **OK**.
 2. Go up to **Load at start** and press **Left** or **Right**.
 3. Press **MENU** until you're out of the page, then turn the camera off and on.
 
