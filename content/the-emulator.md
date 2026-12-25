@@ -30,6 +30,10 @@ firmware, and a camera that won't boot tells you nothing about why.
 - **The card updater.** Given a dump of your own camera's boot code, it can run
   the hold-OK update against a card image. That's how I found the boot-region
   write on [the recovery page](recovery) that bricks the camera for good.
+- **Wi-Fi, up to a point.** Set `EMU_WLAN=1` and the camera's own driver finds a
+  simulated Wi-Fi chip and starts it. It can scan, join a simulated network and
+  open connections to a server on your PC. The chip is modeled from the driver's
+  side, so this doesn't show what the one in the camera does.
 - **Looking inside.** The firmware's debug shell is on the console, and you can
   log calls, memory writes and hardware access as it runs.
 
