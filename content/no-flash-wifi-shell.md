@@ -39,13 +39,13 @@ and unzip it to the root of the card, or copy the one-line `CP000001.CSV` out of
 This is **confirmed on a stock E-M5 III**, a sibling camera, where it brought up
 an open Wi-Fi network and the shell. The E-M10 (Mark I) has the same CSV importer
 and the same `0xF971` gate at the same points in its own firmware. They've been
-found and matched, but **nobody has run it on an E-M10 yet**. A static read of
-the E-M10's shell-start also suggests it joins a *stored* infrastructure network
-rather than opening its own, so you might need Wi-Fi already configured on the
-camera for it to connect to.
+found and matched, but **nobody has run it on an E-M10 yet**. In
+[the emulator](the-emulator), stock E-M10 firmware reads the file and starts the
+camera's own Wi-Fi network, the `E-M10-P-` one the phone app uses. You shouldn't
+need any Wi-Fi set up on the camera first. That network has a password on the
+E-M10, and it should be the one the camera shows on its Wi-Fi screen.
 
 If you have an E-M10 Mark I, trying this and reporting what happens is the most
 useful ten minutes you can spend on the project right now. I'd like to know
-whether the shell comes up, and whether it opens a network or expects a stored
-one. Post it on the
+whether the network and the shell come up. Post it on the
 [forum](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/).
