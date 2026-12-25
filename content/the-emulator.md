@@ -38,6 +38,8 @@ firmware, and a camera that won't boot tells you nothing about why.
   simulated Wi-Fi chip and starts it. It can scan, join a simulated network and
   open connections to a server on your PC. The chip is modeled from the driver's
   side, so this doesn't show what the one in the camera does.
+- **The E-M10 Mark II.** Its stock 1.4 firmware boots too, up to the menus,
+  playback and a picture. There's no simulated lens for it yet.
 - **Looking inside.** The firmware's debug shell is on the console, and you can
   log calls, memory writes and hardware access as it runs.
 
