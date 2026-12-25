@@ -30,8 +30,8 @@ next.
 This is a small project around an abandoned camera, so it depends on a few people
 picking it up. These are unfinished, and written down so you can work on them:
 
-- **Focus stacking** doesn't work. The plugin's code runs in the emulator, which
-  has no lens, but the lens on the camera won't move and nobody knows why yet.
+- **Focus stacking** doesn't work. The plugin moves the simulated lens in the
+  emulator, but the lens on the camera won't move and nobody knows why yet.
 - **Wi-Fi upload** is built but has never completed on the camera.
 - **The no-flash entry** has never been confirmed on an E-M10. If you have one,
   it's a ten-minute test and it would help a lot.

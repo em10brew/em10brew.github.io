@@ -28,8 +28,8 @@ or in GitHub Discussions. "I did X and got Y" is a contribution.
 
 ## Open problems
 
-- **Focus stacking doesn't move the lens.** The plugin's code runs in the
-  emulator, which has no lens to move. On the camera the lens stays put.
+- **Focus stacking doesn't move the lens.** The plugin moves the
+  simulated lens in the emulator. On the camera the lens stays put.
   Either the request is posted in the wrong place, or mode-4 lens pulses are
   refused outside some state. This is the one people most want.
 - **Wi-Fi upload is half-built.** The camera associates with an access point now,

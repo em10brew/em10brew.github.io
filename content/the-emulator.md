@@ -36,7 +36,8 @@ firmware, and a camera that won't boot tells you nothing about why.
 ## What it can't do
 
 **It can't take a picture.** The sensor isn't emulated, and nor is nearly all of
-the image processor. There's no exposure, no focus and no lens. In the window,
+the image processor. There's no exposure. `EMU_LENS=1` adds a simulated lens
+with a focus position, but no picture gets sharper or softer. In the window,
 live view is your webcam sitting behind the camera's own overlays, and the
 firmware doesn't know it's there.
 
