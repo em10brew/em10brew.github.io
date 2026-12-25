@@ -45,7 +45,7 @@ safe.
 
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
-It's `adabit55`. On top of the [loader](the-loader) it has:
+It's `adabit56`. On top of the [loader](the-loader) it has:
 
 - recolored menus with a different font and flat icons
 - Splash, Raw Mono and Flat in the Picture Mode list

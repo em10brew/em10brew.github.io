@@ -33,7 +33,7 @@ can't reach the firmware mirror or gnu.org from your network, grab a clean 1.4
 
 ## 2. Drop in the loader and plugins
 
-Download the **[r3 release](https://github.com/em10brew/em10-fw/releases/tag/r3)**.
+Download the **[r4 release](https://github.com/em10brew/em10-fw/releases/tag/r4)**.
 It has the loader blobs and the built plugins. Put the loader where the patcher
 looks for it, and keep the plugins for later:
 

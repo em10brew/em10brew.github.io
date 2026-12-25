@@ -1,6 +1,6 @@
 // Runs entirely in the browser: stock 1.4 in, SD card zip out.
 const STOCK = '84d81b2dbd80ea2e94ec70e35acbba0e3193ccee8b51db14976fd0d9c4e3590c';
-const BUILT = 'a0d20b6f2bc68180761a92e1865cf3ebf3300b46db4cd490c0a24d28d1fb77c6';
+const BUILT = 'a28a92e648d94a6ec75709dc99152c8a0e2eeae59304ba26a451352f7ad62429';
 const SIZE = 70254592;
 const PLUGINS = ['HWCOL', 'RAWMONO', 'FILMSIM', 'FLAT', 'SYSDUMP', 'PARTCOL', 'HWKEY', 'FOCUSBKT'];
 // Blank until a plugin starts. The camera saves a change to a file at once, but
@@ -168,7 +168,7 @@ async function build(input, base, say) {
 	if (await sha256(fw) !== STOCK) throw Error("That isn't the stock E-M10 Mark I 1.4 firmware. Nothing was made.");
 	const stock = fw.slice();
 	say('Adding the loader...');
-	const gz = (await get(base, 'adabit55.xor.gz')).body.pipeThrough(new DecompressionStream('gzip')).getReader();
+	const gz = (await get(base, 'adabit56.xor.gz')).body.pipeThrough(new DecompressionStream('gzip')).getReader();
 	let at = 0;
 	for (let r; !(r = await gz.read()).done;) for (let i = 0; i < r.value.length; i++) fw[at++] ^= r.value[i];
 	if (at !== SIZE || await sha256(fw) !== BUILT) throw Error('The finished firmware failed its check. Reload the page and try again.');

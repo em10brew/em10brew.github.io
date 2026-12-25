@@ -18,7 +18,7 @@ Now open the **Firmware** screen in Setup:
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
 That's the **Homebrew page**, with a card for each plugin. If you see it, the
-loader is running. The corner says `adabit55`, which is the version of the loader.
+loader is running. The corner says `adabit56`, which is the version of the loader.
 The photo is of an older version, so your page has different logos.
 
 ## Moving around the page
