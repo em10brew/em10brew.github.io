@@ -101,9 +101,11 @@ A plugin gets a card on the page even when it doesn't load, with the reason:
 If the camera hangs or restarts while a plugin is starting, the loader leaves that
 one off the next time. You can switch it on again from its card.
 
-Test in [the emulator](the-emulator) first. `test/` in em10-plugins has the
-scripts I use, and they expect em10-plugins to be the `plugins` folder inside an
-em10-fw checkout.
+Test in [the emulator](the-emulator) first. Clone em10-loader and
+em10-plugins inside an em10-fw checkout and run `python3 tools/ci.py all`. It
+loads every plugin in the emulator, yours included, and tells you if one doesn't
+start. A new plugin also shows up in the list on the Homebrew page, so the picture
+checks will say the page changed.
 
 ## The .EMP file
 
