@@ -2,7 +2,8 @@
 const STOCK = '84d81b2dbd80ea2e94ec70e35acbba0e3193ccee8b51db14976fd0d9c4e3590c';
 const BUILT = 'a28a92e648d94a6ec75709dc99152c8a0e2eeae59304ba26a451352f7ad62429';
 const SIZE = 70254592;
-const PLUGINS = ['HWCOL', 'RAWMONO', 'FILMSIM', 'FLAT', 'SYSDUMP', 'PARTCOL', 'HWKEY', 'FOCUSBKT'];
+const PLUGINS = ['HWCOL', 'RAWMONO', 'FILMSIM', 'FLAT', 'SYSDUMP', 'PARTCOL', 'HWKEY', 'FOCUSBKT',
+	'KEYSTONE', 'NEGATIVE', 'RAWEXPO'];
 // Blank until a plugin starts. The camera saves a change to a file at once, but
 // a new file only when it's switched off, so it has to be on the card already.
 const STARTING = ' '.repeat(62) + '\r\n';

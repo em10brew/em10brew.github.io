@@ -38,7 +38,7 @@ for good.
   one.
 - **[Plugins](plugins)**: partial color done in the image processor's own
   hardware, raw monochrome, film looks, a flat profile, and a tool that dumps
-  flash to the card. There are eight of them, and you can
+  flash to the card. There are eleven of them, and you can
   [write your own](write-a-plugin). The whole SDK is one header, and the smallest
   plugins are a page of C.
 - **[The emulator](the-emulator)**: em10emu boots the camera's firmware image on

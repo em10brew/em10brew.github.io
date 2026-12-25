@@ -11,7 +11,7 @@ next: whats-next
 The card you flashed from already has the plugins on it. They're files in the
 `PLUGINS` folder, so you can add or remove them without flashing again.
 
-The loader finds every `.EMP` file in that folder by itself. All eight plugins are
+The loader finds every `.EMP` file in that folder by itself. All eleven plugins are
 in there. These four start switched on:
 
 - Color splash
@@ -42,7 +42,7 @@ If you're setting up another card, make a new zip on
   it on again. The loader leaves that plugin off and says so on its card.
 - Settings live on the card, so the same plugin remembers its state, even after
   it's been switched off.
-- Plugins share 640 KB of memory, so all eight don't fit at once. The card of one
+- Plugins share 640 KB of memory, so all eleven don't fit at once. The card of one
   that didn't fit says so.
 - If **Clash** shows under a plugin, another active one is using the same part of
   the image processor. Turn one of them off.

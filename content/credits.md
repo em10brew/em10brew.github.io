@@ -38,6 +38,8 @@ there.
   separate project of ada's, GPL-3.0.
 - **Space Mono** and **Fira Code** (SIL Open Font License) and **Material
   Symbols** (Apache-2.0), the fonts and icons in the loader's UI.
+- The church in the sample pictures is Saint Joseph Church in Macon, Georgia, a CC0
+  photo from Wikimedia Commons.
 - The **MN10300 / am33** GNU toolchain, and **Ghidra**, which did most of the
   work on the disassembly.
 

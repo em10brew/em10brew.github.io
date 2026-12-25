@@ -16,37 +16,58 @@ minutes and some take a weekend.
 **Own an E-M10 Mark I and try something.** Nearly everything here was done on one
 camera by one person, so "it works" often means "it worked once, on mine."
 Knowing that something works on a second camera, or breaks on it, helps a lot.
-Specifically:
 
-- Install the loader and say whether it went fine.
-- Try [the no-flash Wi-Fi shell](no-flash-wifi-shell). It's never been confirmed
+- **Install the loader** and say whether it went fine.
+- **Try [the no-flash Wi-Fi shell](no-flash-wifi-shell).** It's never been confirmed
   on an E-M10, and it's a ten-minute test.
-- Shoot with the plugins and post what the pictures look like.
+- **Try the three new plugins.** They've only run in the emulator:
+    - [Keystone](plugins#keystone): shoot a building at Vertical 10% and look for seams
+      or repeated bands.
+    - [Film negatives](plugins#film-negatives): one color and one B&W negative, with white
+      balance set on clear film.
+    - [Raw exposure](plugins#raw-exposure): overexpose a RAW+JPEG and check that the
+      stripes are where the raw file is clipped.
+- **Shoot with the other plugins** and post what the pictures look like.
+
+`PLUGINS/PLUGINS.LOG` on the card says what loaded and how long each picture took, so
+include it. Copy it before you turn the camera on again, because every start writes a new
+one.
 
 Report on the [mu-43 thread](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/)
-or in GitHub Discussions. "I did X and got Y" is a contribution.
+or in [GitHub Discussions](https://github.com/em10brew/em10-fw/discussions). "I did X and
+got Y" is a contribution.
+
+## If you have another body
+
+- **E-M10 Mark II.** Its firmware boots in [the emulator](the-emulator), and
+  [the notes](https://github.com/em10brew/em10-fw/blob/main/notes/em10mk2.md) say where
+  things moved. There's nothing to flash for it, because nobody knows yet how it
+  recovers from a bad flash. There may be a way to find out without flashing anything.
+  If you have one and want to help, open an
+  [issue](https://github.com/em10brew/em10-fw/issues).
+- **E-M10 III and IV.** They use a newer chip.
+  [Their firmware has been compared with the Mark I's](https://github.com/em10brew/em10-fw/blob/main/notes/em10mk3-mk4.md),
+  but nothing runs on them, and nobody knows how they recover either. Don't flash a
+  modified image on one.
+- **Pen-F, E-M5 II, E-M1.** Same generation as the Mark I, so the way things work
+  carries over but the addresses don't.
+  [`tools/fwmatch.py`](https://github.com/em10brew/em10-fw/blob/main/tools/fwmatch.py)
+  finds most of them for you.
 
 ## Open problems
 
-- **Focus stacking doesn't move the lens.** The plugin moves the
-  simulated lens in the emulator. On the camera the lens stays put.
-  Either the request is posted in the wrong place, or mode-4 lens pulses are
-  refused outside some state. This is the one people most want.
-- **Wi-Fi upload is half-built.** The camera associates with an access point now,
-  but no upload has ever finished. The station-join research is all written down.
+- **Focus stacking doesn't move the lens.** The plugin sent a focus command the camera
+  itself never uses with Micro Four Thirds lenses, and may have sent it before the lens
+  was ready. A new version uses the camera's own command. It moves the simulated lens in
+  the emulator and hasn't been on a camera yet.
+- **Wi-Fi upload** finishes in the emulator now, but it has never finished on a camera.
+  The plugin isn't in the repo yet.
+- **The emulator can't do everything.** Burst, bracketing, RAW files, flash and movies
+  haven't been tried, live view is empty so autofocus has nothing to work with, and the
+  colors aren't the camera's.
 - **More plugins.** The hardware color key, the raw path and the lens are all
   reachable from the SDK, and there are plenty of looks and tools nobody has
   built yet.
-- **Other bodies.** The *shapes* here transfer to the rest of the TruePic VII
-  generation, but the addresses don't. The E-M10 II's firmware boots in
-  [the emulator](the-emulator), and
-  [the notes](https://github.com/em10brew/em10-fw/blob/main/notes/em10mk2.md) say
-  where things moved. There's nothing to flash for it, because nobody knows yet
-  how it recovers from a bad flash. If you have one and want to help find out, open
-  an issue. The E-M10 III and IV use a
-  newer chip. [Their firmware has been compared with the Mark I's](https://github.com/em10brew/em10-fw/blob/main/notes/em10mk3-mk4.md),
-  but nothing runs on them, and nobody knows yet how they recover from a bad
-  flash. Don't flash a modified image on one.
 
 ## If you write code
 
@@ -54,7 +75,8 @@ or in GitHub Discussions. "I did X and got Y" is a contribution.
   change, then open a pull request. If it does something new on the hardware, write up *how*
   so the next person doesn't start from zero.
 - Test in [the emulator](the-emulator) before you flash. It catches the mistakes
-  that cost a flash cycle.
+  that cost a flash cycle. `python3 tools/ci.py all` in em10-fw builds everything, loads
+  every plugin and takes test pictures, and the same checks run on GitHub.
 - The tools and all of the research are in
   [em10-fw](https://github.com/em10brew/em10-fw).
 
