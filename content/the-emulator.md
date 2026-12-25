@@ -26,7 +26,7 @@ firmware, and a camera that won't boot tells you nothing about why.
 - **Plugins.** The loader runs, reads plugins off a card image and draws the
   Homebrew page. The self-tests run every plugin's code on a test picture or a set
   of hardware registers, and check the result byte for byte against the same code
-  built for the PC.
+  built for the PC. These tests run on GitHub on every push to em10-fw.
 - **The card updater.** Given a dump of your own camera's boot code, it can run
   the hold-OK update against a card image. That's how I found the boot-region
   write on [the recovery page](recovery) that bricks the camera for good.
