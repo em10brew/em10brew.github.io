@@ -27,6 +27,10 @@ firmware, and a camera that won't boot tells you nothing about why.
   Homebrew page. The self-tests run every plugin's code on a test picture or a set
   of hardware registers, and check the result byte for byte against the same code
   built for the PC. These tests run on GitHub on every push to em10-fw.
+- **Taking a picture.** Give it a raw frame, made from any photo with
+  `tools/rawframe.py`, and press the shutter from a script. The firmware runs its
+  own capture and saves a full-size JPEG on the card image. The film looks, raw
+  monochrome, flat color and color splash plugins all run on it.
 - **The card updater.** Given a dump of your own camera's boot code, it can run
   the hold-OK update against a card image. That's how I found the boot-region
   write on [the recovery page](recovery) that bricks the camera for good.
@@ -39,18 +43,20 @@ firmware, and a camera that won't boot tells you nothing about why.
 
 ## What it can't do
 
-**It can't take a picture.** The sensor isn't emulated, and nor is nearly all of
-the image processor. There's no exposure. `EMU_LENS=1` adds a simulated lens
-with a focus position, but no picture gets sharper or softer. In the window,
-live view is your webcam sitting behind the camera's own overlays, and the
-firmware doesn't know it's there.
+**It can't show you the camera's colors.** The sensor is a file you give it. The
+firmware picks the white balance, the color matrix and the JPEG quality, but the
+step that turns raw data into a picture is my own simple version, with no
+sharpening, noise reduction or art filters.
 
-It can play back JPEGs that are already on the card image, because that much of
-the image processor is modeled.
+**Live view is empty.** In the window it's your webcam sitting behind the
+camera's own overlays, and the firmware doesn't know it's there. `EMU_LENS=1` adds
+a simulated lens, but autofocus has nothing to focus on, so set it to MF before
+you press the shutter.
 
-So it's for UI, boot and logic. Anything that changes how a picture comes out has
-to be checked on a camera. The firmware never calls the hardware color plugins
-here, so their self-test calls them itself.
+Burst, bracketing, RAW files, flash and movies haven't been tried.
+
+So it's good for UI, boot, logic, and checking that a plugin does its job on a
+whole picture. How a picture looks still has to be checked on a camera.
 
 ## The mistakes it catches
 
