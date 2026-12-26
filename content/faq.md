@@ -8,12 +8,10 @@ order: 2
 
 ## Will this brick my camera?
 
-It can. Flashing firmware always can. A bad main firmware is recoverable on this
-camera, by holding OK at power-on with a good image on the card. Overwriting the
-boot region is not recoverable, and it bricks the camera for good. The
-download in [the guide](before-you-begin) doesn't touch it. Don't flash firmware
-files from strangers, because the camera won't stop a bad one. Keep a clean stock firmware, and read
-[recovery](recovery) before you flash.
+It can, like any firmware flash. If the new firmware won't start, you can
+[put the stock firmware back](recovery) from the SD card. The download here doesn't touch
+the part of the camera that does that. A file from somewhere else could, so only flash
+ones you trust.
 
 ## Which cameras does it work on?
 

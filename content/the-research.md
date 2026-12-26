@@ -25,8 +25,7 @@ whose only job is reading a firmware file off the card and writing it.
 
 Neither boot stage is in Olympus's update file. I got them by dumping the flash
 from a running camera. An ordinary update never writes there, which is why you
-can recover from a bad main firmware by holding OK. If the boot stages themselves
-get overwritten, the camera is bricked for good. [Recovery](recovery) has the
+can recover from a bad main firmware by holding OK. [Recovery](recovery) has the
 practical version.
 
 Notes: [system.md](https://github.com/em10brew/em10-fw/blob/main/notes/system.md)

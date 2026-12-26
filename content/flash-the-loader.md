@@ -8,8 +8,7 @@ next: verify-boot
 
 # Flash it
 
-This uses the camera's own firmware updater. Read [the recovery page](recovery)
-first if you haven't.
+This uses the camera's own firmware updater.
 
 ## Set up the card
 
@@ -49,5 +48,4 @@ Put the card back, turn the camera on normally and [check it worked](verify-boot
 ## If the screen stays black on a normal boot
 
 Unzip **em10-stock-recovery.zip** to the card and flash that the same way, holding
-OK. That brings back a bad main firmware. It can't bring back an overwritten boot
-region. See [recovery](recovery).
+OK. There's more on [the recovery page](recovery).

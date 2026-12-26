@@ -73,8 +73,8 @@ It walks the packed image with the exact checks the camera's own updater runs.
 The last line should read **all checks pass**, three blocks, model `0x1130`. If
 it doesn't, stop and don't flash it.
 
-If it says `REFUSED`, a block is aimed at the boot region, and flashing that bricks
-the camera for good. [Recovery](recovery) explains why.
+If it says `REFUSED`, a block is aimed at the boot region, which
+[can't be recovered](recovery) from the card.
 
 ## What you end up with
 

@@ -8,9 +8,7 @@ next: get-the-firmware
 # Before you begin
 
 This guide takes a stock **Olympus OM-D E-M10 (Mark I)** and installs the
-homebrew loader on it. Read the whole page before you start. None of it is hard,
-but one of the steps rewrites the camera's firmware, and you need to know which
-mistakes you can recover from and which you can't.
+homebrew loader on it.
 
 ## What this works on
 
@@ -33,25 +31,12 @@ the body will say E-M10, not E-M10 Mark II.
 
 ## The risk
 
-Rewriting firmware can brick a camera. A bad **main firmware** is recoverable on
-this one. Overwriting the **boot region** is not, and it bricks the camera for
-good.
+Flashing firmware can brick a camera. On this one, if the new firmware won't start, you
+hold **OK** at power-on with the stock firmware on the card and it flashes itself back.
+That has brought my camera back more than once.
 
-> The E-M10 reflashes itself from the SD card when you **hold OK at power-on**.
-> That updater lives below the main firmware, in the boot region, which an
-> ordinary update doesn't write to. So a main image that won't boot is fixed by
-> holding OK with a good image on the card.
-
-That has brought this camera back more than once. It's one recovery path on one
-model, not a guarantee.
-
-It does **not** protect the boot region itself. If that gets overwritten, the
-updater is gone and holding OK does nothing. There are two ways to do it, a
-firmware image with a block aimed at the boot region and a bad system update file
-(`S113`). The download in this guide does neither. It's checked against the exact file I've
-run on my camera, and all three of its blocks land in the main firmware.
-[The recovery page](recovery) explains both in full. Read that too before you
-flash.
+The download in this guide doesn't touch the part of the camera that does this. If you
+want to flash a file from anywhere else, read [the recovery page](recovery) first.
 
 ## The steps
 

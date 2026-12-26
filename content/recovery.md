@@ -1,88 +1,53 @@
 ---
-title: Recovery and bricking
+title: Recovery
 section: Guide
 order: 7
 ---
 
-# Recovery, and the things to avoid
+# Recovery
 
-A bad **main firmware** is recoverable. A write to the **boot region** is not, and
-it bricks the camera for good. Following [the guide](before-you-begin) you'll only
-flash a main-firmware image that's checked against one known file, so you won't
-make the bad kind. If you flash anything else, checking it is up to you.
+If the camera won't start after a flash, you can put the stock firmware back from the
+SD card.
 
-## How the camera recovers
+## Put the stock firmware back
 
-The E-M10 boots in stages. A tiny mask ROM starts a first boot stage, which
-starts a second boot stage, which contains the **card updater**. That's the part
-that reads `DCOLYMP\E1131400.BIN` and rewrites the firmware. Then control passes
-to the **main firmware**, which is everything you think of as the camera.
+1. Unzip `em10-stock-recovery.zip` from [the download page](get-the-firmware) to the
+   root of the card.
+2. With the camera off, put the card in. Hold **OK** and turn the camera on.
+3. The screen stays black and the orange lamp comes on. When the lamp blinks fast,
+   it's done. Turn the camera off.
 
-The card updater lives in the second boot stage, *below* the main firmware, and
-**no ordinary firmware update writes there**. A normal update, stock or
-homebrew, only replaces the main image and two others above it. So:
+It can take a couple of minutes, so if the lamp is still on, wait.
 
-> If the main firmware won't boot, the boot stages are untouched, the card
-> updater still runs, and holding **OK** at power-on with a **good**
-> `E1131400.BIN` on the card flashes a working image over the broken one.
+If the lamp never comes on, post what you flashed on the
+[forum](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/).
 
-You run it the same way as a normal flash. Hold OK, the screen stays black, the
-orange lamp comes on, and you wait for the fast blink. Keep the
-`em10-stock-recovery.zip` from [the download page](get-the-firmware) for this. It's
-the stock firmware, already named the way the camera wants it.
+## How it works
 
-This is one recovery path, verified on the model this project is built around. It
-doesn't cover every possible failure, and it doesn't cover the boot region.
+When you turn the camera on, a small boot stage checks whether you're holding **OK**.
+If you aren't, it starts the main firmware. If you are, it starts the **card updater**,
+which reads `DCOLYMP\E1131400.BIN` off the card and writes it.
 
-## The writes that get past it
+Both of those sit in the boot region, *below* the main firmware, and ordinary updates
+don't write there. So the updater still runs when the main firmware doesn't.
 
-The card updater's write permission is a flag in RAM, not a hardware lock, and
-the updater clears it for its own writes. So a card image whose block is
-**aimed at a boot stage** (any flash address below `0x40300000`, where the main
-image starts) is accepted. The address lands in the writable window, the flag is
-down, and the updater erases the stage that makes the card updater work. Below
-that there's only the 2 KB mask ROM, which isn't enough to recover from a card.
-That bricks the camera for good. I found it by *simulating* the updater against
-such an image, not by doing it to a camera.
+## What it can't fix
 
-There's a second one. A card file named `S113????.BIN` is the firmware's own
-*supported* way to replace the whole boot region, a system update. It reformats
-a flash volume before it writes, so a bad one there bricks the camera too. A
-normal firmware file is `E113????.BIN`. You never want an `S113` on the card
-unless you know exactly what you're doing.
+If the boot region gets overwritten, the updater goes with it and the camera can't be
+recovered from the card. The download here doesn't write there. Two kinds of file can:
 
-> **`cardfw.py` refuses these files, but the camera doesn't.** `cardfw.py verify`
-> and `cardfw.py pack` stop at a block that would write to the boot region and say
-> which one it is. That only helps if you run it. `--allow-boot-write` turns the
-> check off, so don't use it on anything you're going to flash.
+- **A firmware file with a block aimed at the boot region.** The updater doesn't check
+  for that. I found it in [the emulator](the-emulator), not on a camera.
+- **A file named `S113????.BIN`.** That's Olympus's own way to replace the whole boot
+  region. A normal firmware file is `E113????.BIN`, so leave `S113` ones off the card.
 
-So follow these every time:
+So if you flash something other than the download:
 
-- **Only flash the one from [the download page](get-the-firmware)**, one you built
-  yourself, or a clean stock one. Never flash a
-  `.BIN` from someone you don't fully trust. A hand-crafted one can aim at a
-  boot stage and the camera won't stop it.
-- **If you built it, run `cardfw.py verify` first.** If it says `REFUSED`, do not
-  flash the file. A stock or homebrew E-M10 update is three blocks, at
-  `0x40300000`, `0x41500000` and `0x42d00000`.
-- Never put an `S113` file on the card unless replacing the boot region is
-  exactly what you mean to do.
-- Keep two copies of a clean stock firmware.
+- Don't use a `.BIN` from someone you don't trust.
+- If you built it, run `cardfw.py verify` on it first, and don't flash it if it says
+  `REFUSED`. A normal E-M10 update is three blocks, at `0x40300000`, `0x41500000` and
+  `0x42d00000`. `--allow-boot-write` turns the check off.
 
-## If a flash goes wrong
-
-- **Black screen on a normal boot** (not holding OK): the main image is bad.
-  This is recoverable. Flash a good image holding OK.
-- **Flash seemed to hang:** if the orange lamp is still on, *wait*. It can take a
-  couple of minutes. Only worry if it's clearly been far too long, and even then
-  the main-image recovery above is what to try.
-- **Nothing at all, no lamp even holding OK:** that's the boot-region brick, and
-  it can't be recovered from a card. You avoid it by only ever flashing a
-  main-firmware image whose blocks you checked all sit at `0x40300000` or above.
-  If you did that and still got here, write it up in detail on the
-  [forum](https://www.mu-43.com/threads/modified-firmware-looking-for-users.99804/),
-  because it shouldn't happen.
-
-The whole boot chain is written up in detail in
+The whole boot chain is written up in
 [em10-fw](https://github.com/em10brew/em10-fw) (`notes/system.md`,
 `notes/firmup.md`) if you want the addresses.

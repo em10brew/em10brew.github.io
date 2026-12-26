@@ -24,9 +24,7 @@ before. It's all here for other people to build on.
 ## I want to run it on my camera
 
 The guide goes from a stock camera to a working loader. You don't have to build
-anything. Read the recovery page
-before you flash anything, because overwriting the boot region bricks the camera
-for good.
+anything, and you can [put the stock firmware back](recovery) if a flash goes wrong.
 
 **[→ Start the guide](before-you-begin)**
 
@@ -48,21 +46,6 @@ for good.
   turns on a hidden Wi-Fi debug shell, with no loader install.
 - **[The research](the-research)**: the boot chain, the RTOS, the image pipeline
   and the menu tables, in plain language.
-
-## Is this going to brick my camera?
-
-It can. Flashing firmware always can. What happens next depends on which part got
-damaged:
-
-- **A bad main firmware is recoverable.** The camera reflashes itself from the SD
-  card when you hold **OK** at power-on, using an updater that an ordinary update
-  doesn't overwrite. You flash a good image over the bad one. That has saved this
-  camera more than once.
-- **Overwriting the boot region is not.** That's where the updater lives, so
-  holding OK stops working and the camera is bricked for good.
-
-[The guide](before-you-begin) doesn't write to the boot region. Read
-[recovery](recovery) before you flash anything else.
 
 ## Helping out
 

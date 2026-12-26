@@ -32,8 +32,8 @@ firmware, and a camera that won't boot tells you nothing about why.
   own capture and saves a full-size JPEG on the card image. The film looks, raw
   monochrome, flat color and color splash plugins all run on it.
 - **The card updater.** Given a dump of your own camera's boot code, it can run
-  the hold-OK update against a card image. That's how I found the boot-region
-  write on [the recovery page](recovery) that bricks the camera for good.
+  the hold-OK update against a card image. That's how I found that it doesn't check
+  for [writes to the boot region](recovery).
 - **Wi-Fi, up to a point.** Set `EMU_WLAN=1` and the camera's own driver finds a
   simulated Wi-Fi chip and starts it. It can scan, join a simulated network and
   open connections to a server on your PC. The chip is modeled from the driver's
