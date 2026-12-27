@@ -1,9 +1,6 @@
 // Runs entirely in the browser: stock 1.4 in, SD card zip out.
 const STOCK = '84d81b2dbd80ea2e94ec70e35acbba0e3193ccee8b51db14976fd0d9c4e3590c';
-const BUILT = 'a28a92e648d94a6ec75709dc99152c8a0e2eeae59304ba26a451352f7ad62429';
 const SIZE = 70254592;
-const PLUGINS = ['HWCOL', 'RAWMONO', 'FILMSIM', 'FLAT', 'SYSDUMP', 'PARTCOL', 'HWKEY', 'FOCUSBKT',
-	'KEYSTONE', 'NEGATIVE', 'RAWEXPO'];
 // Blank until a plugin starts. The camera saves a change to a file at once, but
 // a new file only when it's switched off, so it has to be on the card already.
 const STARTING = ' '.repeat(62) + '\r\n';
@@ -159,7 +156,36 @@ const get = async (base, f) => {
 	return r;
 };
 
-async function build(input, base, say) {
+// Each block's 32-bit words have to add up to 0, and its last word is there to make
+// them. The payload is stored inverted, with the bytes of every word out of order:
+// PLACE says which one of its word a byte is (PERM in em10-fw's tools/cardfw.py).
+const PLACE = [2, 0, 3, 1, 1, 3, 0, 2, 3, 2, 1, 0, 2, 0, 1, 3];
+function seal(fw) {
+	const dv = new DataView(fw.buffer, fw.byteOffset);
+	for (let at = 0; at < fw.length;) {
+		const n = dv.getUint32(at + 12, true), end = at + 64 + n, bytes = [0, 0, 0, 0];
+		let sum = 0;
+		for (let i = 0; i < 32; i += 4) sum += dv.getUint32(at + i, true);
+		for (let i = end - 32; i < end - 4; i += 4) sum += dv.getUint32(i, true);
+		for (let i = 0; i < n; i++) bytes[PLACE[i & 15]] += 255 - fw[at + 32 + i];
+		bytes.forEach((v, i) => { sum += Math.imul(v, 1 << 8 * i) >>> 0; });
+		dv.setUint32(end - 4, -sum, true);
+		at = end;
+	}
+}
+
+// {u32 offset, u32 length, bytes to XOR in} runs, from em10-fw's tools/tweaks.py
+async function apply(fw, base, f) {
+	const gz = (await get(base, f)).body.pipeThrough(new DecompressionStream('gzip'));
+	const runs = new Uint8Array(await new Response(gz).arrayBuffer()), dv = new DataView(runs.buffer);
+	for (let i = 0; i < runs.length;) {
+		const at = dv.getUint32(i, true), n = dv.getUint32(i + 4, true);
+		i += 8;
+		for (let k = 0; k < n; k++) fw[at + k] ^= runs[i++];
+	}
+}
+
+async function unpack(input, say) {
 	let fw = input;
 	if (fw.length !== SIZE) {
 		say('Unpacking...');
@@ -167,32 +193,82 @@ async function build(input, base, say) {
 	}
 	say('Checking the firmware...');
 	if (await sha256(fw) !== STOCK) throw Error("That isn't the stock E-M10 Mark I 1.4 firmware. Nothing was made.");
-	const stock = fw.slice();
+	return fw;
+}
+
+// base has the plugins, and a folder named after the build with its tweaks
+async function build(stock, base, name, tweaks, plugins, say) {
+	const dir = base + name + '/', sums = (await (await get(dir, 'tweaks.json')).json()).sha256;
+	const fw = stock.slice();
 	say('Adding the loader...');
-	const gz = (await get(base, 'adabit56.xor.gz')).body.pipeThrough(new DecompressionStream('gzip')).getReader();
-	let at = 0;
-	for (let r; !(r = await gz.read()).done;) for (let i = 0; i < r.value.length; i++) fw[at++] ^= r.value[i];
-	if (at !== SIZE || await sha256(fw) !== BUILT) throw Error('The finished firmware failed its check. Reload the page and try again.');
+	for (const t of ['base', ...tweaks]) await apply(fw, dir, t + '.gz');
+	seal(fw);
+	if (await sha256(fw) !== sums[[...tweaks].sort().join()]) throw Error('The finished firmware failed its check. Reload the page and try again.');
 	const files = [['DCOLYMP/E1131400.BIN', fw]];
-	for (const p of PLUGINS) files.push(['PLUGINS/' + p + '.EMP', new Uint8Array(await (await get(base, p + '.EMP')).arrayBuffer())]);
+	for (const p of plugins) files.push(['PLUGINS/' + p + '.EMP', new Uint8Array(await (await get(base, p + '.EMP')).arrayBuffer())]);
 	files.push(['PLUGINS/STARTING.TXT', new TextEncoder().encode(STARTING)]);
 	return { card: zip(files), recovery: zip([['DCOLYMP/E1131400.BIN', stock]]) };
 }
 
 if (typeof document !== 'undefined') {
 	const $ = id => document.getElementById(id), say = t => { $('patch-status').textContent = t; };
-	const link = (id, blob) => { $(id).href = URL.createObjectURL(blob); };
-	$('patch-file').addEventListener('change', async e => {
-		const f = e.target.files[0];
-		if (!f) return;
+	const boxes = kind => [...document.querySelectorAll(`.choice input[name=${kind}]`)];
+	const ticked = kind => boxes(kind).filter(x => x.checked).map(x => x.value);
+	const link = (id, blob) => {
+		URL.revokeObjectURL($(id).href);
+		$(id).href = URL.createObjectURL(blob);
+	};
+	let stock;
+
+	const refresh = () => {
+		for (const kind of ['tweaks', 'plugins']) {
+			const n = ticked(kind).length, all = $('all-' + kind);
+			all.checked = n === boxes(kind).length;
+			all.indeterminate = n > 0 && !all.checked;
+		}
+		for (const x of document.querySelectorAll('[data-wants]')) {
+			const wants = JSON.parse(x.dataset.wants), note = x.closest('.choice').querySelector('.missing');
+			const off = x.checked ? boxes('plugins').filter(p => p.value in wants && !p.checked) : [];
+			note.textContent = off.map(p => `${wants[p.value]} needs the ${p.dataset.name} plugin.`).join(' ');
+		}
+	};
+	const stale = () => {
+		if (!$('patch-done').hidden) say('Press Make the zip again to use the changes.');
 		$('patch-done').hidden = true;
+	};
+	for (const kind of ['tweaks', 'plugins']) $('all-' + kind).addEventListener('change', e => {
+		const on = e.target.checked;        // refresh() changes it after every click
+		for (const x of boxes(kind)) if (x.checked !== on) x.click();
+	});
+	for (const x of [...boxes('tweaks'), ...boxes('plugins')]) x.addEventListener('change', () => {
+		const needs = y => (y.dataset.needs || '').split(' ').includes(x.value);
+		const needed = (x.dataset.needs || '').split(' ');
+		for (const y of [...boxes('tweaks'), ...boxes('plugins')]) {
+			if (x.checked && needed.includes(y.value)) y.checked = true;
+			if (!x.checked && needs(y)) y.checked = false;
+		}
+		refresh();
+		stale();
+	});
+	// the browser puts back old ticks after this script has run
+	addEventListener('pageshow', refresh);
+
+	$('patch-file').addEventListener('change', () => { stock = null; stale(); });
+	$('patch-make').addEventListener('click', async () => {
+		const f = $('patch-file').files[0], busy = document.querySelectorAll('fieldset, #patch-file, #patch-make');
+		if (!f) return say('Choose the stock firmware file first.');
+		const tweaks = ticked('tweaks'), plugins = ticked('plugins');
+		$('patch-done').hidden = true;
+		busy.forEach(x => { x.disabled = true; });
 		say('Reading...');
 		await new Promise(r => setTimeout(r, 50));
 		try {
-			const out = await build(new Uint8Array(await f.arrayBuffer()), 'install/', say);
+			stock = stock || await unpack(new Uint8Array(await f.arrayBuffer()), say);
+			const out = await build(stock, 'install/', $('patcher').dataset.build, tweaks, plugins, say);
 			link('patch-card', out.card); link('patch-recovery', out.recovery);
 			$('patch-done').hidden = false;
 			say('Done. The firmware checked out.');
 		} catch (err) { say(err.message); }
+		busy.forEach(x => { x.disabled = false; });
 	});
-} else if (typeof module !== 'undefined') module.exports = { build, unlzma };
+} else if (typeof module !== 'undefined') module.exports = { build, unpack };

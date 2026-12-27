@@ -19,6 +19,19 @@ To add a page, make `content/<slug>.md`:
 Link to other pages by slug: `[the loader](em10-loader)`. A link to a page that
 doesn't exist turns red and the build prints a warning.
 
+## The download page
+
+`content/install` has the plugins and a folder per build with its tweaks. The folder comes
+from em10-fw:
+
+    python3 tools/tweaks.py split patched/OLY_E_113_1400_NAME.BIN .../content/install/NAME --plugins .../content/install
+
+Then set `download: NAME` in `get-the-firmware.md` and delete the old folder. The names and
+texts of the tweaks are in em10-fw's `tools/tweaks.toml`, and the plugins' come from their
+`.EMP` files.
+
+## The rest
+
 Images go in `content/images/`, linked as `![alt](images/name.png)`.
 Sidebar sections and outside links are in `nav.yml`.
 

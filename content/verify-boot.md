@@ -8,8 +8,8 @@ next: install-plugins
 
 # Check it worked
 
-Turn the camera on normally (no OK held). The menus should have new colors and a
-new font.
+Turn the camera on normally (no OK held). With the adabit menus tweak, the menus have
+new colors and a new font. Without it they look like they did before.
 
 Now open the **Homebrew** screen in Setup. It takes the place of the Firmware one:
 
@@ -17,8 +17,8 @@ Now open the **Homebrew** screen in Setup. It takes the place of the Firmware on
 
 ![The Homebrew page on an E-M10](images/homebrew-page.jpg)
 
-That's the **Homebrew page**, with a card for each plugin. If you see it, the
-loader is running. The corner says `adabit56`, which is the version of the loader.
+That's the **Homebrew page**, with a card for each plugin you picked. If you
+see it, the loader is running. The corner says `adabit56`, which is the version of the loader.
 The photo is of an older version, so your page has different logos.
 
 ## Moving around the page
@@ -33,7 +33,7 @@ Nothing here writes to the camera. You can poke at it freely.
 
 ## Try one
 
-Open **Color splash**, pick a color and leave the page. Everything else goes gray
+If you picked **Color splash**, open it, pick a color and leave the page. Everything else goes gray
 in live view, and in the pictures you take.
 
 ![A rainbow bag, taken normally](images/bag-color.jpg)

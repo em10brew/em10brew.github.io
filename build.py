@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the em10brew wiki: content/*.md -> site/*.html"""
 
+import json
 import re
 import shutil
 import sys
@@ -271,11 +272,40 @@ def render(page, pages):
         extension_configs={"toc": {"slugify": github_slug}},
     )
     html = to_html(md, page["body"])
+    if page.get("download"):
+        info = json.loads((CONTENT / "install" / page["download"] / "tweaks.json").read_text("utf-8"))
+        html = html.replace("{{build}}", info["build"])
+        for kind in ("tweaks", "plugins"):
+            html = html.replace(f"<!-- {kind} -->", choices(kind, info))
     toc = contents_box(md.toc_tokens)
     first = re.search(r"<h[1-6] id=", html)
     if toc and first:
         html = html[:first.start()] + toc + html[first.start():]
     return html
+
+
+def choices(kind, info):
+    """checkboxes for the download page, from the tweaks.json em10-fw's tools/tweaks.py makes"""
+    names = {t["id"]: t["name"] for t in info["tweaks"]}
+    rows = ""
+    for c in info[kind]:
+        needs = c.get("needs", [])
+        state = [c["status"]] if "status" in c else []
+        state += [f"needs {names[n]}" for n in needs]
+        attrs = f' data-name="{escape(c["name"])}"'
+        if needs:
+            attrs += f' data-needs="{" ".join(needs)}"'
+        note = ""
+        if "wants" in c:
+            attrs += f' data-wants="{escape(json.dumps(c["wants"]))}"'
+            note = '<small class="missing" role="status"></small>'
+        if state:
+            state = f'<small>{escape(", ".join(state))}</small>'
+        rows += (f'<label class="choice"><input type="checkbox" name="{kind}" value="{c["id"]}" checked{attrs}>'
+                 f'<span><b>{escape(c["name"])}</b>{state or ""}</span>'
+                 f'<span>{escape(c["text"])}{note}</span></label>\n')
+    return (f'<fieldset>\n<legend><label><input type="checkbox" id="all-{kind}" checked> '
+            f'{kind.capitalize()}</label></legend>\n{rows}</fieldset>')
 
 
 def box(title, links):

@@ -76,6 +76,21 @@ it doesn't, stop and don't flash it.
 If it says `REFUSED`, a block is aimed at the boot region, which
 [can't be recovered](recovery) from the card.
 
+## Add tweaks
+
+These are the tweaks from [the download page](get-the-firmware). Put the names you want
+at the end of the `patch.py` line, then pack it again:
+
+| Tweak | Names |
+|---|---|
+| Extra Picture Modes | `picture-modes` |
+| Adapted lens AF | `caf-fourthirds aftarget-fourthirds` |
+| New Wi-Fi pages | `web-ui` |
+| No 29 minute limit | `video-29min` |
+
+The adabit menus are drawn by `theme.py`, `font.py`, `icons.py` and the other image tools
+that `tools/build.sh` runs after `patch.py`. They need `resvg`, Pillow and the fonts.
+
 ## What you end up with
 
 **This exact build hasn't been flashed to a camera yet.** It passes the updater's
@@ -84,9 +99,6 @@ The camera this was developed on runs a build with more patches in it.
 
 `patched/OLY_E_113_1400_homebrew.BIN` is a complete 1.4 firmware, identical to
 stock except that it has the loader in it and the Firmware screen is now the
-Homebrew page. This build keeps the camera's
-normal look. The [download](get-the-firmware) has recolored menus, a different
-font and flat icons as well, and that's what `tools/build.sh` makes. It also
-needs `resvg`, Pillow, and the fonts.
+Homebrew page, plus the tweaks you added. It keeps the camera's normal look.
 
 Flash it the [same way](flash-the-loader), as `DCOLYMP/E1131400.BIN`.

@@ -74,6 +74,9 @@ got Y" is a contribution.
 - A plugin is small. [Write a plugin](write-a-plugin) gets you a working one to
   change, then open a pull request. If it does something new on the hardware, write up *how*
   so the next person doesn't start from zero.
+- A tweak is a patch in em10-fw's `tools/patch.py` and an entry in `tools/tweaks.toml`.
+  `tools/tweaks.py` turns a build into the pieces [the download page](get-the-firmware)
+  puts together.
 - Test in [the emulator](the-emulator) before you flash. It catches the mistakes
   that cost a flash cycle. `python3 tools/ci.py all` in em10-fw builds everything, loads
   every plugin and takes test pictures, and the same checks run on GitHub.

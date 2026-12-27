@@ -40,6 +40,6 @@ want to flash a file from anywhere else, read [the recovery page](recovery) firs
 
 ## The steps
 
-1. [Get the files](get-the-firmware).
+1. [Get the files](get-the-firmware), and choose which tweaks and plugins you want.
 2. Put them on a card and [flash it](flash-the-loader) by holding OK.
 3. [Check it worked](verify-boot).

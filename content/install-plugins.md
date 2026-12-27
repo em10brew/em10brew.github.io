@@ -8,11 +8,11 @@ next: whats-next
 
 # Choose plugins
 
-The card you flashed from already has the plugins on it. They're files in the
+The card you flashed from already has the plugins you picked on it. They're files in the
 `PLUGINS` folder, so you can add or remove them without flashing again.
 
-The loader finds every `.EMP` file in that folder by itself. All eleven plugins are
-in there. These four start switched on:
+The loader finds every `.EMP` file in that folder by itself. These four start
+switched on:
 
 - Color splash
 - Film looks
@@ -29,8 +29,8 @@ To switch one on or off:
 else, copy its `.EMP` file into `PLUGINS`. Keep the name to eight letters or fewer,
 because the camera can't open longer ones.
 
-If you're setting up another card, make a new zip on
-[the download page](get-the-firmware) and copy only the `PLUGINS` folder.
+If you left one out and want it now, or you're setting up another card, make a new zip
+on [the download page](get-the-firmware) and copy only the `PLUGINS` folder.
 
 ## Things to know
 

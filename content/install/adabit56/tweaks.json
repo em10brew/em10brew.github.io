@@ -1,0 +1,132 @@
+{
+ "build": "adabit56",
+ "tweaks": [
+  {
+   "id": "menus",
+   "name": "adabit menus",
+   "text": "New colors, a different font and flat icons."
+  },
+  {
+   "id": "modes",
+   "name": "Extra Picture Modes",
+   "text": "Splash in eight colors, Raw Mono and Flat in the Picture Mode list.",
+   "wants": {
+    "HWCOL": "Splash",
+    "RAWMONO": "Raw Mono"
+   }
+  },
+  {
+   "id": "lens",
+   "name": "Adapted lens AF",
+   "text": "C-AF and All-target AF with adapted Four Thirds lenses."
+  },
+  {
+   "id": "wifi",
+   "name": "New Wi-Fi pages",
+   "text": "New pages for looking through the card over the camera's own Wi-Fi."
+  },
+  {
+   "id": "clips",
+   "name": "No 29 minute limit",
+   "text": "The movie counter keeps going. Clips still stop at 4 GB, around 24 minutes in Full HD, and other E-M10 owners have had long ones end in a card error."
+  }
+ ],
+ "plugins": [
+  {
+   "id": "HWCOL",
+   "name": "Color splash",
+   "text": "Black and white that keeps one color, done by the image processor: instant, and visible in live view."
+  },
+  {
+   "id": "RAWMONO",
+   "name": "Raw monochrome",
+   "text": "Black and white from the raw photosites, one per pixel and no demosaic."
+  },
+  {
+   "id": "FILMSIM",
+   "name": "Film looks",
+   "text": "Color and tone recipes in the spirit of film stocks, with optional grain. JPEG only."
+  },
+  {
+   "id": "FLAT",
+   "needs": [
+    "modes"
+   ],
+   "name": "Flat color",
+   "text": "Lowers the chroma of the Flat picture mode further, for grading later."
+  },
+  {
+   "id": "PARTCOL",
+   "name": "Partial color",
+   "text": "Keeps one color on the CPU: slower than Color splash, with monotone filters and tone."
+  },
+  {
+   "id": "KEYSTONE",
+   "status": "emulator only",
+   "name": "Keystone",
+   "text": "Straightens buildings shot from below. Crops a little. JPEG only, adds several seconds."
+  },
+  {
+   "id": "NEGATIVE",
+   "status": "emulator only",
+   "name": "Film negatives",
+   "text": "Turns a photographed film negative into a positive. Fill the frame with the film. JPEG only."
+  },
+  {
+   "id": "RAWEXPO",
+   "status": "emulator only",
+   "name": "Raw exposure",
+   "text": "Draws the raw histogram and stripes over clipped spots on the JPEG. For RAW+JPEG."
+  },
+  {
+   "id": "FOCUSBKT",
+   "status": "doesn't work yet",
+   "name": "Focus bracket",
+   "text": "Moves the focus on after every picture, for stacking. The lens does not move on the camera yet."
+  },
+  {
+   "id": "HWKEY",
+   "name": "Color key test",
+   "text": "Steps through the color key registers of the image processor, for mapping them."
+  },
+  {
+   "id": "SYSDUMP",
+   "name": "System dump",
+   "text": "Writes flash, RAM and registers to the card: pick a stage and take one picture."
+  }
+ ],
+ "sha256": {
+  "": "a05953c48d734d72a9882202647a01d4e171cc116971d0e133bf7d3e78de3fe4",
+  "clips": "719726ff4e75659e224a949a3f1a72b52a1bf6aaf807e794945ecbd1e8f7700f",
+  "lens": "dcbcfb142ff011f19049d3726015e7b16c43dbf350e9a3dda824b3f4a52a446f",
+  "menus": "2e75ac5a73630131ffe86148b79f40b127730de91bed15cd8e57a3a91b53139d",
+  "modes": "ea505f85d0713b75583a64d4f2ee280e850f308872681b49c86eb507d7106b4c",
+  "wifi": "acb0ee1aba26c350da4ea5105bbd3f7d85b30740bc6d0adefc81d8678b540981",
+  "clips,lens": "5dd9c000a3b59637f5f96706ddc55012a93600430a00f7eb87a1259b8b0443ee",
+  "clips,menus": "b870c4e31b89589d7084591d08d1bc1187555781a5a48215f91215f0eb9cedac",
+  "clips,modes": "8291d4b31fcc94bd0a4f543099ccf3e4254240cecdafd87347776c7ac3a0c8ec",
+  "clips,wifi": "c39f499e79643cb3bed09f6db71507587601973fdca3394a23ff5bd98f517ae6",
+  "lens,menus": "8263e68590cc8be42a603478f51225653f7910fd03a510425bab38a5efb8659b",
+  "lens,modes": "3fe9366a08e7cedc3c793056e3fc91e9abb6abf4025e2a0e054a626422217509",
+  "lens,wifi": "ff0ad3c0d287d453e720ae13dbe73faaeba57695721d09eab429cda7b4207e00",
+  "menus,modes": "e8fdcaeefefe1471488f0bb67c73b053cdf286d320e6f4824514c1fc2e63ab95",
+  "menus,wifi": "c527f3188934b44a906217c50aed9ed3764efdf1257712c751382180847b529c",
+  "modes,wifi": "579c598be15f440f0c35800936da923a27381f953607b07bf5e7b1de7c63f0a7",
+  "clips,lens,menus": "c9bcd81093d878ae1ad28dc94164776089bd74521c3f73abd7dfe514e9ca2f03",
+  "clips,lens,modes": "81485e08dee3c5c30bb7e707be499c923983190c7dc752f9e0183f31d3579f1e",
+  "clips,lens,wifi": "a1d092d3088fcbff7e84007d6fb45f31391c10732f4abc0262eccf50a7e3f649",
+  "clips,menus,modes": "1a74bb2ae6c499a746946ee3d02328e501732549e60ae091a2e0f9ed48b134d1",
+  "clips,menus,wifi": "bb559f068260763b36a2f4496c8f8d02cad061a1816c51b6b28b2bc7d23dc9db",
+  "clips,modes,wifi": "690785165a357a97a47a31129720efc333968996f5102b873755b8056fb3878b",
+  "lens,menus,modes": "d4d82c375bd732157d669c738e93325436b7913ebd21cbd16985bc82e57874ba",
+  "lens,menus,wifi": "790c18804c44abce765efb1c6e381984f84439d3789b596ffb89b079c916a0c1",
+  "lens,modes,wifi": "d4ea7f807bc2321be0c9fe8f5d3dbd1492f1628cace5b56a4dffdf1a14995945",
+  "menus,modes,wifi": "079f9cfedf8e64d9c164bca86b9f7de98f8668ba975f5392f3040572c68abb8f",
+  "clips,lens,menus,modes": "44389c69f2123598edff08fd161ace6968d418f6fe74cc222a47bb92fcf25787",
+  "clips,lens,menus,wifi": "7c80e388b5724ddef805df579e730707c7ef39a9972ab2105dcf3881646da9c1",
+  "clips,lens,modes,wifi": "8eb2c7daa2a79122359c8e208fe1c3c3dd74cdf6e3940b364645479306910b67",
+  "clips,menus,modes,wifi": "ab2fb8d94f79d2eafc003a5908c02568b3f4ff7a79ff6e239b8668834dce85bb",
+  "lens,menus,modes,wifi": "657b853b22c70d557d0347874dff3f4ca90d288639d9df68df2fcd313df05a8b",
+  "clips,lens,menus,modes,wifi": "a28a92e648d94a6ec75709dc99152c8a0e2eeae59304ba26a451352f7ad62429"
+ }
+}

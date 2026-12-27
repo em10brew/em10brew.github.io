@@ -23,7 +23,7 @@ turns on, the loader finds them and gives each one a card on the Homebrew page.
 | **negative** | Film negatives | Turns a photographed film negative into a positive, color or B&W. [More](#film-negatives) | emulator only |
 | **rawexpo** | Raw exposure | Draws the raw histogram on the JPEG, with stripes over clipped spots. For RAW+JPEG. [More](#raw-exposure) | emulator only |
 | **sysdump** | System dump | Dumps the flash regions that aren't in Olympus's update file to the card. How the boot code got pulled. A dump has your camera's serials and stored Wi-Fi in it, so keep it to yourself. | works |
-| **flat** | Flat color | A flat profile for grading. Pick Flat in the Picture Mode list and it takes the color down further in the image processor. | works |
+| **flat** | Flat color | A flat profile for grading. Pick Flat in the Picture Mode list and it takes the color down further in the image processor. Needs the Extra Picture Modes [tweak](get-the-firmware). | works |
 | **focusbkt** | Focus bracket | Focus bracketing. Steps the lens between shots so a stack can be combined on a computer. | doesn't work yet \* |
 
 \* The whole path runs in [the emulator](the-emulator) and the plugin loads on
@@ -33,14 +33,14 @@ the camera, but the lens doesn't move. A new version is being worked on,
 *Emulator only* means it passes its tests in [the emulator](the-emulator) and hasn't
 been tried on a camera. If you try one, [tell me how it went](contributing).
 
-The card zip from [the guide](get-the-firmware) has all eleven. hwcol, rawmono,
+You choose which ones go on the card [in the guide](get-the-firmware). hwcol, rawmono,
 filmsim and flat start switched on. The rest start switched off, and you can turn
 them on from their cards.
 
 ![Color splash on the Homebrew page](images/emu-homebrew.png)
 
-You can also pick a splash color or Raw Mono straight from the Picture Mode list,
-without opening the Homebrew page:
+With the Extra Picture Modes [tweak](get-the-firmware), you can also pick a splash color
+or Raw Mono straight from the Picture Mode list, without opening the Homebrew page:
 
 ![Splash Pink in the Picture Mode list on the camera](images/splash-mode.jpg)
 

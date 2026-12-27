@@ -240,6 +240,44 @@ body {
 }
 #bodyContent a.new { color: color-mix(in srgb, var(--color-love) 80%, var(--color-text)); }
 
+/* download page */
+
+#bodyContent fieldset { min-width: 0; margin: 1.75em 0; padding: 0; border: 0; }
+#bodyContent legend { padding: 0 0 .5rem; font-family: var(--font-ui); font-size: 1.1em; color: var(--link); }
+#bodyContent :is(legend label, .choice) { display: grid; column-gap: .85rem; cursor: pointer; }
+#bodyContent legend label { grid-template-columns: 1.15rem auto; }
+.choice {
+	grid-template-columns: 1.15rem 11.5rem minmax(0, 1fr);
+	padding: .6rem 0;
+	font-size: .92em;
+	border-top: 1px solid var(--hl-med);
+}
+#bodyContent input[type=checkbox] {
+	width: 1.15rem;
+	height: 1.15rem;
+	margin: .2rem 0 0;
+	accent-color: var(--color-iris);
+	cursor: pointer;
+}
+.choice b { font-family: var(--font-ui); font-weight: 400; transition: color .3s cubic-bezier(.4, 0, .2, 1); }
+.choice:hover b { color: var(--heading); }
+.choice small { display: block; font-size: .8rem; color: var(--color-muted); }
+.choice .missing { color: color-mix(in srgb, var(--color-gold) 80%, var(--color-text)); }
+#bodyContent fieldset:disabled :is(label, input) { cursor: default; }
+
+#patch-make {
+	padding: .6rem 1.2rem;
+	font-size: 1em;
+	color: var(--color-base);
+	background: var(--color-iris);
+	border: 0;
+	border-radius: var(--radius-md);
+	cursor: pointer;
+	transition: background .3s cubic-bezier(.4, 0, .2, 1);
+}
+#patch-make:hover { background: color-mix(in srgb, var(--color-iris) 85%, var(--color-text)); }
+#patch-make:disabled { opacity: .5; cursor: default; }
+
 #bodyContent input[type=file] { max-width: 100%; font: inherit; color: var(--color-subtle); }
 #bodyContent input::file-selector-button {
 	margin-right: 1em;
@@ -318,6 +356,8 @@ body {
 	#firstHeading { font-size: 1.5rem; }
 	.pBody a { padding: .55rem .35rem; }
 	#flow a { flex: 1 1 100%; }
+	.choice { grid-template-columns: 1.15rem minmax(0, 1fr); }
+	.choice > :last-child { grid-column: 2; }
 	#flow .next { text-align: right; }
 	#footer li { display: block; margin: .3rem 0; }
 }

@@ -34,6 +34,9 @@ anything, and you can [put the stock firmware back](recovery) if a flash goes wr
   it finds the plugins on the SD card every time the camera powers on, and gives
   them a page of their own under Setup. You don't need to reflash to try a new
   one.
+- **[Tweaks](get-the-firmware)**: changes to the firmware itself. You choose the ones
+  you want when you make the card: new menu colors, extra Picture Modes, C-AF with
+  adapted lenses, new Wi-Fi pages and no 29 minute limit.
 - **[Plugins](plugins)**: partial color done in the image processor's own
   hardware, raw monochrome, film looks, a flat profile, and a tool that dumps
   flash to the card. There are eleven of them, and you can
